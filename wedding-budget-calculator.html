@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Wedding Budget Calculator · Whole Way Kits</title>
+<meta name="description" content="Free wedding budget calculator — enter your guest count and rough costs, see your total and cost per guest instantly. No sign-up, nothing leaves your browser.">
+<link rel="stylesheet" href="styles.css">
+<link rel="canonical" href="https://trygeoaudit.com/wedding-budget-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Whole Way Kits">
+<meta property="og:title" content="Free Wedding Budget Calculator · Whole Way Kits">
+<meta property="og:description" content="Enter your guest count and rough costs, see your total and cost per guest instantly. Free, no sign-up.">
+<meta property="og:url" content="https://trygeoaudit.com/wedding-budget-calculator.html">
+<meta property="og:image" content="https://trygeoaudit.com/assets/wedding-main.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Wedding Budget Calculator · Whole Way Kits">
+<meta name="twitter:description" content="Enter your guest count and rough costs, see your total and cost per guest instantly. Free, no sign-up.">
+<meta name="twitter:image" content="https://trygeoaudit.com/assets/wedding-main.png">
+<style>
+  .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;margin:28px 0 40px}
+  @media(max-width:820px){.calc-grid{grid-template-columns:1fr}}
+  .calc-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
+  .calc-card h2{margin-top:0}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-weight:600;margin-bottom:6px}
+  .field .hint{font-weight:400;color:var(--ink-soft);font-size:.9em}
+  .field input{width:100%;padding:12px 14px;font-size:18px;border:2px solid #B9D2F2;border-radius:10px;background:#EAF2FE;color:var(--ink)}
+  .field input:focus{outline:3px solid var(--orange-tint);border-color:var(--orange)}
+  .blue-note{background:#EAF2FE;border-radius:10px;padding:10px 14px;font-size:.95em}
+  .result-total{font-size:44px;font-weight:800;line-height:1.1;color:var(--navy)}
+  .result-per{font-size:20px;color:var(--ink-soft);margin:4px 0 18px}
+  .bar-row{margin-bottom:10px;font-size:.95em}
+  .bar-row .bar-label{display:flex;justify-content:space-between;gap:10px}
+  .bar-track{background:var(--cream-tint);border-radius:6px;height:12px;overflow:hidden}
+  .bar-fill{background:var(--orange);height:100%;border-radius:6px;transition:width .25s}
+  .cta-box{background:var(--orange-tint);border-radius:var(--radius);padding:24px;margin:0 0 48px}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Whole Way <span class="brand-mark">Kits</span></a>
+    <nav class="site-nav">
+      <a href="skillfire-kit.html">SkillFire Kit</a>
+      <a href="wedding-planner.html">Wedding Planner</a>
+      <a href="christmas-games.html">Christmas Games</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="mailto:djh973832@gmail.com">Support</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <h1>Free Wedding Budget Calculator</h1>
+  <p class="tagline">How much will your wedding actually cost? Change the blue
+  boxes — the total updates as you type. Free, no sign-up, and nothing you
+  enter leaves your browser.</p>
+
+  <div class="calc-grid">
+    <section class="calc-card" aria-label="Your numbers">
+      <h2>Your numbers</h2>
+      <p class="blue-note">Just like our planner spreadsheets: <strong>only
+      change the blue boxes</strong> — everything else works itself out. The
+      numbers below are an example to start from, not a quote.</p>
+
+      <div class="field">
+        <label for="guests">Guests <span class="hint">(everyone you feed)</span></label>
+        <input id="guests" type="number" min="0" step="1" value="100" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="catering">Catering per guest ($) <span class="hint">(food + drink, per person)</span></label>
+        <input id="catering" type="number" min="0" step="1" value="75" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label for="venue">Venue ($)</label>
+        <input id="venue" type="number" min="0" step="50" value="4000" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label for="photo">Photography &amp; video ($)</label>
+        <input id="photo" type="number" min="0" step="50" value="2500" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label for="attire">Attire ($)</label>
+        <input id="attire" type="number" min="0" step="50" value="1500" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label for="flowers">Flowers &amp; decor ($)</label>
+        <input id="flowers" type="number" min="0" step="50" value="1200" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label for="cake">Cake ($)</label>
+        <input id="cake" type="number" min="0" step="25" value="600" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label for="other">Everything else ($) <span class="hint">(music, rings, stationery, transport…)</span></label>
+        <input id="other" type="number" min="0" step="50" value="2000" inputmode="decimal">
+      </div>
+    </section>
+
+    <section class="calc-card" aria-label="Your total" aria-live="polite">
+      <h2>Your total</h2>
+      <div class="result-total" id="total">$19,300</div>
+      <p class="result-per" id="perGuest">about $193 per guest</p>
+      <div id="breakdown"></div>
+      <p class="hint" style="color:var(--ink-soft)">Rough planning numbers only —
+      real quotes vary by city, season and vendor. Try cutting the guest list
+      by ten and watch what catering does to the total.</p>
+    </section>
+  </div>
+
+  <section class="cta-box">
+    <h2>Got a number? Now you need a system to hold it.</h2>
+    <p>A total is the easy part. The hard part is twelve months of deposits,
+    due dates, guest replies and meal counts — without re-typing the same
+    thing into five lists. That's what
+    <a href="wedding-planner.html">The Whole Way Wedding Planner</a> does:
+    a 187-page printable binder plus 5 spreadsheets where you
+    <strong>only change the blue cells</strong>. Record one vendor payment
+    and the Payment Calendar fills in 24 months of due dates plus what's due
+    in the next 30 days. Record one guest and the RSVP and meal counts
+    update themselves. Enter it once — that's the whole idea.</p>
+    <p class="price">$9.90 <span class="per">one-time payment</span></p>
+    <a class="btn" href="https://www.creem.io/payment/prod_4u5uNApBaZhALPSx7bqheB">Get the Wedding Planner</a>
+    <p class="checkout-note">Secure checkout by Creem, instant download.
+    Prefer to look first? <a href="wedding-planner.html">See what's inside</a>.</p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>Whole Way Kits</strong> — independent digital products.
+    Support: <a href="mailto:djh973832@gmail.com">djh973832@gmail.com</a></p>
+    <p class="fineprint"><a href="privacy.html">Privacy Policy</a> ·
+    <a href="terms.html">Terms of Service</a></p>
+    <p class="fineprint">This calculator runs entirely in your browser; the
+    numbers you enter are not sent anywhere. Estimates only — not financial
+    advice.</p>
+    <p class="fineprint">© <span id="year">2026</span> Whole Way Kits. This page was
+    produced with AI assistance and human editorial review.</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  var fmt = function (n) {
+    return '$' + Math.round(n).toLocaleString('en-US');
+  };
+  var val = function (id) {
+    var v = parseFloat(document.getElementById(id).value);
+    return isFinite(v) && v > 0 ? v : 0;
+  };
+  function calc() {
+    var guests = val('guests');
+    var rows = [
+      ['Catering (' + guests + ' guests)', guests * val('catering')],
+      ['Venue', val('venue')],
+      ['Photography & video', val('photo')],
+      ['Attire', val('attire')],
+      ['Flowers & decor', val('flowers')],
+      ['Cake', val('cake')],
+      ['Everything else', val('other')]
+    ];
+    var total = rows.reduce(function (s, r) { return s + r[1]; }, 0);
+    document.getElementById('total').textContent = fmt(total);
+    document.getElementById('perGuest').textContent = guests > 0
+      ? 'about ' + fmt(total / guests) + ' per guest'
+      : 'add a guest count to see the cost per guest';
+    document.getElementById('breakdown').innerHTML = rows.map(function (r) {
+      var pct = total > 0 ? (r[1] / total * 100) : 0;
+      return '<div class="bar-row"><div class="bar-label"><span>' + r[0] +
+        '</span><span>' + fmt(r[1]) + '</span></div>' +
+        '<div class="bar-track"><div class="bar-fill" style="width:' +
+        pct.toFixed(1) + '%"></div></div></div>';
+    }).join('');
+  }
+  ['guests','catering','venue','photo','attire','flowers','cake','other']
+    .forEach(function (id) {
+      document.getElementById(id).addEventListener('input', calc);
+    });
+  calc();
+</script>
+
+<script data-goatcounter="https://trygeoaudit.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
