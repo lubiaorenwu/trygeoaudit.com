@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>3D Showroom Preview — Whole Way Kits</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Walk through the Whole Way Kits showroom in your browser: 11 printable party games, planners and family kits, each $9.90 one-time. Click any stand to see what's inside.">
+<meta name="description" content="Walk the Whole Way Kits corridor: 11 little rooms, one for each kit — printable party games, planners and family handbooks, each $9.90 one-time. Step into a room to see what's inside.">
 <link rel="canonical" href="https://trygeoaudit.com/showroom-preview.html">
 <meta property="og:title" content="3D Showroom — Whole Way Kits">
-<meta property="og:description" content="An immersive walk-through of our 11 kits. Every kit $9.90, one-time, instant download.">
+<meta property="og:description" content="Eleven kits, eleven little rooms. Every kit $9.90, one-time, instant download.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://trygeoaudit.com/showroom-preview.html">
 <style>
@@ -16,7 +16,7 @@
   *{box-sizing:border-box} html,body{margin:0;height:100%;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--cream)}
   #scene{position:fixed;inset:0;display:none}
   canvas{display:block}
-  .overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,#F4EFE6 0%,#ece2d0 100%);z-index:20}
+  .overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,#F4EFE6 0%,#ece2d0 100%);z-index:20;overflow-y:auto}
   .card{max-width:640px;text-align:center;background:#fffdf8;border:1px solid var(--line);border-radius:18px;padding:40px 34px;box-shadow:0 18px 50px rgba(34,48,74,.12)}
   .eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--terra);margin:0 0 10px}
   h1{color:var(--navy);font-size:clamp(28px,5vw,44px);margin:0 0 14px;line-height:1.15}
@@ -28,13 +28,15 @@
   .hud{position:fixed;z-index:15;display:none;gap:10px}
   #hudTop{top:14px;left:14px;right:14px;justify-content:space-between;pointer-events:none}
   .hud a,.hud button{pointer-events:auto;background:rgba(255,253,248,.94);border:1px solid var(--line);color:var(--navy);border-radius:999px;padding:10px 18px;font-size:15px;font-family:inherit;cursor:pointer;text-decoration:none}
-  #prompt{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);z-index:15;display:none;background:var(--navy);color:#fff;border-radius:999px;padding:10px 22px;font-size:16px;cursor:pointer;border:0;font-family:inherit}
-  #panel{position:fixed;z-index:18;left:50%;bottom:22px;transform:translateX(-50%);width:min(560px,calc(100vw - 28px));background:#fffdf8;border:1px solid var(--line);border-radius:16px;padding:22px 24px;box-shadow:0 16px 44px rgba(34,48,74,.18);display:none}
+  #roomTag{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:15;display:none;background:rgba(34,48,74,.92);color:#fff;border-radius:999px;padding:8px 20px;font-size:15px;pointer-events:none;white-space:nowrap}
+  #prompt{position:fixed;left:50%;bottom:118px;transform:translateX(-50%);z-index:15;display:none;background:var(--navy);color:#fff;border-radius:999px;padding:10px 22px;font-size:16px;cursor:pointer;border:0;font-family:inherit;max-width:calc(100vw - 24px)}
+  #panel{position:fixed;z-index:18;left:50%;bottom:64px;transform:translateX(-50%);width:min(560px,calc(100vw - 28px));background:#fffdf8;border:1px solid var(--line);border-radius:16px;padding:22px 24px;box-shadow:0 16px 44px rgba(34,48,74,.18);display:none}
+  #panel img{width:100%;max-height:190px;object-fit:cover;border-radius:10px;margin:0 0 14px}
   #panel h2{margin:0 34px 6px 0;color:var(--navy);font-size:23px}
   #panel p{margin:0 0 14px;font-size:16px;line-height:1.55}
   #panel .price{color:var(--terra);font-weight:bold}
-  #panelClose{position:absolute;top:10px;right:14px;background:none;border:0;font-size:24px;cursor:pointer;color:var(--navy)}
-  #joy{position:fixed;left:22px;bottom:26px;width:118px;height:118px;border-radius:50%;background:rgba(34,48,74,.14);border:1.5px solid rgba(34,48,74,.35);z-index:16;display:none;touch-action:none}
+  #panelClose{position:absolute;top:10px;right:14px;background:none;border:0;font-size:24px;cursor:pointer;color:var(--navy);z-index:2}
+  #joy{position:fixed;left:22px;bottom:78px;width:118px;height:118px;border-radius:50%;background:rgba(34,48,74,.14);border:1.5px solid rgba(34,48,74,.35);z-index:16;display:none;touch-action:none}
   #joyKnob{position:absolute;left:50%;top:50%;width:50px;height:50px;border-radius:50%;background:rgba(199,91,43,.85);transform:translate(-50%,-50%)}
   .fallback{max-width:760px;margin:0 auto;padding:44px 22px 70px}
   .fallback h2{color:var(--navy)} .fallback li{margin:10px 0;font-size:17px;line-height:1.5}
@@ -42,13 +44,13 @@
   .scene-img{width:100%;border-radius:12px;margin:0 0 16px;animation:kenburns 14s ease-in-out infinite alternate}
   @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.07)}}
   .route{font-size:14px;color:#6b6252;margin:14px 0 0;line-height:1.7}
-  #destBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:17;display:none;gap:8px;max-width:calc(100vw - 16px);overflow-x:auto;padding:4px}
-  #destBar button{flex:0 0 auto;background:rgba(34,48,74,.92);color:#fff;border:0;border-radius:999px;padding:11px 18px;font-size:15px;font-family:inherit;cursor:pointer}
+  #destBar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:17;display:none;gap:8px;max-width:calc(100vw - 16px);overflow-x:auto;padding:4px;-webkit-overflow-scrolling:touch}
+  #destBar button{flex:0 0 auto;background:rgba(34,48,74,.92);color:#fff;border:0;border-radius:999px;padding:11px 16px;font-size:14px;font-family:inherit;cursor:pointer;min-height:44px}
   #destBar button:hover{background:#C75B2B}
-  #routeMap{position:fixed;left:14px;top:64px;z-index:15;display:none;background:rgba(255,253,248,.94);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13px;line-height:1.9;color:var(--navy)}
+  #routeMap{position:fixed;left:14px;top:64px;z-index:15;display:none;background:rgba(255,253,248,.94);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:12.5px;line-height:1.75;color:var(--navy)}
   #routeMap b{color:var(--terra)}
-  @media (max-width:640px){#routeMap{display:none!important}.card{padding:24px 18px}}
-  @media (prefers-reduced-motion:reduce){.scene-img{animation:none}}{*{transition:none!important}}
+  @media (max-width:760px){#routeMap{display:none!important}.card{padding:24px 18px}#panel{bottom:120px}}
+  @media (prefers-reduced-motion:reduce){.scene-img{animation:none}*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -57,13 +59,15 @@
   <div class="card">
     <p class="eyebrow">Whole Way Kits · 3D Showroom Preview</p>
     <img class="scene-img" src="assets/showroom-entrance.jpg" alt="AI-generated entrance scene of the Whole Way Kits showroom: cream walls, navy stands, terracotta accents">
-    <h1>Walk in and look around.</h1>
-    <p class="lede">Eleven kits on eleven stands — printable party games, the wedding planner,
-    family handbooks and our work tools. Every kit is <strong>$9.90, one-time</strong>, instant download.
-    Walk up to a stand and click it to see what's inside.</p>
+    <h1>Eleven kits, eleven little rooms.</h1>
+    <p class="lede">Walk down the corridor and step into a room for each kit — printable party games,
+    the wedding planner, family handbooks and our work tools. Every kit is <strong>$9.90, one-time</strong>,
+    instant download. Click a stand inside a room to see what's inside.</p>
     <button class="btn" id="enterBtn">Enter the showroom</button>
     <a class="btn btn--ghost" href="index.html">Browse normally</a>
-    <p class="route">Route: Entrance → Central Hall → Wedding → Party Games → Family Handbooks → Tools for Work → back to Entrance.<br>Scene image above is AI-generated with a slow camera push-in (no video service connected yet); if 3D fails, this image and the normal pages remain.</p>
+    <p class="route">Route: Entrance → central corridor → eleven rooms, left and right → back to Entrance.
+    The buttons at the bottom jump straight to any room.<br>
+    Scene image above is AI-generated with a slow camera push-in (no video service connected yet); if 3D fails, this image and the normal pages remain.</p>
     <p class="hint">Desktop: <strong>W A S D</strong> or arrow keys to walk, drag to look around.<br>
     Phone: left thumb joystick to walk, drag elsewhere to look.</p>
   </div>
@@ -78,34 +82,34 @@
     <a href="index.html">Normal webpage</a>
   </span>
 </div>
+<div id="roomTag"></div>
 <button id="prompt" type="button"></button>
 
 <div id="panel" role="dialog" aria-modal="false">
   <button id="panelClose" type="button" aria-label="Close">×</button>
+  <img id="panelImg" src="" alt="">
   <h2 id="panelTitle"></h2>
   <p id="panelText"></p>
   <a class="btn" id="panelLink" href="index.html">See what's inside</a>
 </div>
 
-<nav id="destBar" aria-label="Destinations">
-  <button data-go="entrance">Entrance</button>
-  <button data-go="hall">Central Hall</button>
-  <button data-go="0">Wedding</button>
-  <button data-go="1">Party Games</button>
-  <button data-go="2">Family Handbooks</button>
-  <button data-go="3">Tools for Work</button>
-  <button data-go="entrance">↩ Return</button>
-</nav>
-<div id="routeMap"><b>Route</b><br>Entrance → Central Hall<br>→ Wedding → Party Games<br>→ Family Handbooks<br>→ Tools for Work → Return</div>
+<nav id="destBar" aria-label="Rooms"></nav>
+<div id="routeMap"><b>Corridor map</b><br>
+← Wedding · Bridal Shower →<br>
+← Baby Shower · Christmas →<br>
+← Thanksgiving · Birthday →<br>
+← New Year's Eve · Teen Talk →<br>
+← Good Man · Good Woman →<br>
+← SkillFire Kit</div>
 <div id="joy"><div id="joyKnob"></div></div>
 
 <noscript>
   <div class="fallback"><h2>Our kits</h2><p>The 3D showroom needs JavaScript. Here is everything, the normal way:</p>
   <ul>
     <li><a href="wedding-planner.html">The Whole Way Wedding Planner</a> — $9.90</li>
-    <li><a href="christmas-games.html">Christmas Party Games Pack</a> — $9.90</li>
-    <li><a href="babyshower-games.html">Baby Shower Games Pack</a> — $9.90</li>
     <li><a href="bridal-shower-games.html">Bridal Shower Games Pack</a> — $9.90</li>
+    <li><a href="babyshower-games.html">Baby Shower Games Pack</a> — $9.90</li>
+    <li><a href="christmas-games.html">Christmas Party Games Pack</a> — $9.90</li>
     <li><a href="thanksgiving-games.html">Thanksgiving Family Games Pack</a> — $9.90</li>
     <li><a href="milestone-birthday-games.html">Milestone Birthday Games Pack</a> — $9.90</li>
     <li><a href="nye-escape-room.html">New Year's Eve Escape Room</a> — $9.90</li>
@@ -122,58 +126,68 @@
 <script type="module">
 import * as THREE from 'three';
 
-// ---- Real catalogue: existing 11 products, existing pages, $9.90 each ----
-const ZONES = [
-  { name:'Wedding', color:0xC75B2B, x:-11 },
-  { name:'Party Games', color:0x22304A, x:-3.7 },
-  { name:'Family Handbooks', color:0x7A8B6F, x:3.7 },
-  { name:'Tools for Work', color:0x22304A, x:11 },
-];
+// ---- Real catalogue: existing 11 products, existing pages/images, $9.90 each ----
+// Order walks the corridor: left room, right room, left, right...
 const PRODUCTS = [
-  // Party Games (left wing)
-  {zone:1,title:'Christmas Party Games Pack',page:'christmas-games.html',blurb:'Printable Christmas trivia, bingo and party games with answer keys — no dead air after dinner.'},
-  {zone:1,title:'Baby Shower Games Pack',page:'babyshower-games.html',blurb:'Games that actually work at a baby shower — no awkward silence, answers included.'},
-  {zone:1,title:'Bridal Shower Games Pack',page:'bridal-shower-games.html',blurb:'15 games, every question checked, full answer pages. Print and play, no editing needed.'},
-  {zone:1,title:'Thanksgiving Family Games Pack',page:'thanksgiving-games.html',blurb:'Family games for the whole table, grandparents to grandkids, ready to print.'},
-  {zone:1,title:'Milestone Birthday Games Pack',page:'milestone-birthday-games.html',blurb:'18 games for 40th to 80th birthdays, birth-decade pages, large-print and high contrast.'},
-  {zone:0,title:"New Year's Eve Escape Room",page:'nye-escape-room.html',blurb:'The Clockmaker\u2019s Midnight Key: a six-puzzle printable escape room with three-level hint cards.'},
-  // Planning & Family (centre)
-  {zone:0,title:'The Whole Way Wedding Planner',page:'wedding-planner.html',blurb:'One binder, five spreadsheets. Type once — vendor payments and guest counts fill themselves in.'},
-  {zone:2,title:'What to Say to Your Teen',page:'what-to-say-to-your-teen.html',blurb:'30 real scenes with don\u2019t-say / say-instead scripts, an 18-question self-check and a 7-day repair plan.'},
-  {zone:2,title:'The Whole Way Good Man Kit',page:'good-man-kit.html',blurb:'Anniversary tracker, date planner, gift rescue, apology handbook — eight parts, one system.'},
-  {zone:2,title:'The Whole Way Good Woman Kit',page:'good-woman-kit.html',blurb:'The same whole-way system written from her side: dates, gifts, words and the monthly talk.'},
-  // Tools for Work (right wing)
-  {zone:3,title:'SkillFire Kit',page:'skillfire-kit.html',blurb:'A Claude Code skills workflow pack: handbook plus ready-to-use files, not a pile of prompts.'},
+  {short:'Wedding',title:'The Whole Way Wedding Planner',page:'wedding-planner.html',img:'assets/wedding-scene-embrace.jpg',
+   blurb:'One binder, five spreadsheets. Type once — vendor payments and guest counts fill themselves in.'},
+  {short:'Bridal Shower',title:'Bridal Shower Games Pack',page:'bridal-shower-games.html',img:'assets/bridalshower-scene-party.jpg',
+   blurb:'15 games, every question checked, full answer pages. Print and play, no Canva needed.'},
+  {short:'Baby Shower',title:'Baby Shower Games Pack',page:'babyshower-games.html',img:'assets/babyshower-scene-party.jpg',
+   blurb:'15 printable games that actually work — no awkward silence, answers included.'},
+  {short:'Christmas',title:'Christmas Party Games Pack',page:'christmas-games.html',img:'assets/christmas-scene-party.jpg',
+   blurb:'Printable Christmas trivia, bingo and party games with answer keys — no dead air after dinner.'},
+  {short:'Thanksgiving',title:'Thanksgiving Family Games Pack',page:'thanksgiving-games.html',img:'assets/thanksgiving-scene-table.jpg',
+   blurb:'15 family games for the whole table, grandparents to grandkids, ready to print.'},
+  {short:'Birthday',title:'Milestone Birthday Games Pack',page:'milestone-birthday-games.html',img:'assets/birthday-scene-party.jpg',
+   blurb:'18 games for 40th to 80th birthdays, birth-decade pages, large-print and high contrast.'},
+  {short:"New Year's Eve",title:"New Year's Eve Escape Room",page:'nye-escape-room.html',img:'assets/nye-scene-toast.jpg',
+   blurb:'The Clockmaker\u2019s Midnight Key: a six-puzzle printable escape room with three-level hint cards.'},
+  {short:'Teen Talk',title:'What to Say to Your Teen',page:'what-to-say-to-your-teen.html',img:'assets/teen-listing-scene.jpg',
+   blurb:'30 real scenes with don\u2019t-say / say-instead scripts, an 18-question self-check and a 7-day repair plan.'},
+  {short:'Good Man',title:'The Whole Way Good Man Kit',page:'good-man-kit.html',img:'assets/goodman-scene-surprise.jpg',
+   blurb:'Anniversary tracker, date planner, gift rescue, apology handbook — eight parts, one system.'},
+  {short:'Good Woman',title:'The Whole Way Good Woman Kit',page:'good-woman-kit.html',img:'assets/goodwoman-scene-datenight.jpg',
+   blurb:'The same whole-way system written from her side: dates, gifts, words and the monthly talk.'},
+  {short:'SkillFire',title:'SkillFire Kit',page:'skillfire-kit.html',img:'assets/skillfire-scene-desk.jpg',
+   blurb:'A Claude Code skills workflow pack: handbook plus ready-to-use files, not a pile of prompts.'},
 ];
 
-const CREAM=0xF4EFE6, NAVY=0x22304A, TERRA=0xC75B2B;
+// Layout: central corridor x in [-2.2, 2.2]; rooms 7.2 wide each side,
+// 6.2 deep, six rows. Entrance at south (z = +13.5), end wall z = -29.6.
+const ROWS=6, DEPTH=6.2, ROW0=4.5;           // row i centre z = ROW0 - i*DEPTH
+const CORR=2.2, OUTER=9.4, WALL_H=4.2;
+const rowZ=i=>ROW0-i*DEPTH;
+PRODUCTS.forEach((p,i)=>{ p.side=i%2?1:-1; p.row=Math.floor(i/2); p.z=rowZ(p.row); p.x=p.side*5.8; });
+
+const CREAM=0xF4EFE6, NAVY=0x22304A, TERRA=0xC75B2B, SAGE=0x7A8B6F;
 let renderer, scene, camera, started=false;
 const stands=[], colliders=[];
 const player={pos:new THREE.Vector3(0,1.65,13.5), yaw:0, pitch:0};
 const keys={}; let joyVec={x:0,y:0};
 const clock=new THREE.Clock();
 const raycaster=new THREE.Raycaster();
-let nearest=null, panelOpen=false;
+const texLoader=new THREE.TextureLoader();
+let nearest=null, panelOpen=false, currentRoom=null;
 
 function textTexture(lines, opts={}){
-  const c=document.createElement('canvas'); c.width=512; c.height=320;
+  const c=document.createElement('canvas'); c.width=opts.w||512; c.height=opts.h||320;
   const g=c.getContext('2d');
-  g.fillStyle=opts.bg||'#fffdf8'; g.fillRect(0,0,512,320);
-  g.fillStyle=opts.bar||'#C75B2B'; g.fillRect(0,0,512,16);
+  g.fillStyle=opts.bg||'#fffdf8'; g.fillRect(0,0,c.width,c.height);
+  g.fillStyle=opts.bar||'#C75B2B'; g.fillRect(0,0,c.width,14);
   g.textAlign='center';
-  let y=92;
-  lines.forEach((ln,i)=>{
+  let y=opts.y0||92;
+  lines.forEach(ln=>{
     g.fillStyle=ln.color||'#22304A';
     g.font=(ln.bold?'bold ':'')+(ln.size||34)+'px Georgia, serif';
-    // simple word wrap
     const words=ln.text.split(' '); let line='';
     for(const w of words){
-      if(g.measureText(line+' '+w).width>452 && line){ g.fillText(line,256,y); y+=(ln.size||34)+10; line=w; }
+      if(g.measureText(line+' '+w).width>c.width-56 && line){ g.fillText(line,c.width/2,y); y+=(ln.size||34)+10; line=w; }
       else line=line?line+' '+w:w;
     }
-    g.fillText(line,256,y); y+=(ln.size||34)+22;
+    g.fillText(line,c.width/2,y); y+=(ln.size||34)+22;
   });
-  const t=new THREE.CanvasTexture(c); t.anisotropy=4; return t;
+  const t=new THREE.CanvasTexture(c); t.anisotropy=4; t.colorSpace=THREE.SRGBColorSpace; return t;
 }
 
 function build(){
@@ -184,85 +198,161 @@ function build(){
   document.getElementById('scene').appendChild(renderer.domElement);
 
   scene=new THREE.Scene(); scene.background=new THREE.Color(CREAM);
-  scene.fog=new THREE.Fog(CREAM,26,60);
-  camera=new THREE.PerspectiveCamera(68,innerWidth/innerHeight,.1,120);
+  scene.fog=new THREE.Fog(CREAM,34,80);
+  camera=new THREE.PerspectiveCamera(68,innerWidth/innerHeight,.1,140);
 
-  scene.add(new THREE.HemisphereLight(0xfff6e6,0xd8cbb2,1.05));
-  const sun=new THREE.DirectionalLight(0xffffff,1.6);
-  sun.position.set(10,16,8); sun.castShadow=true;
+  scene.add(new THREE.HemisphereLight(0xfff6e6,0xd8cbb2,1.15));
+  const sun=new THREE.DirectionalLight(0xffffff,1.5);
+  sun.position.set(12,18,10); sun.castShadow=true;
   sun.shadow.mapSize.set(2048,2048);
-  sun.shadow.camera.left=-22; sun.shadow.camera.right=22; sun.shadow.camera.top=22; sun.shadow.camera.bottom=-22;
+  sun.shadow.camera.left=-24; sun.shadow.camera.right=24;
+  sun.shadow.camera.top=30; sun.shadow.camera.bottom=-34;
   scene.add(sun);
+  // warm ceiling points down the corridor
+  [10,2,-6,-14,-22].forEach(z=>{
+    const pl=new THREE.PointLight(0xffe8c4,14,16,1.8); pl.position.set(0,3.8,z); scene.add(pl);
+  });
 
-  // Floor + rug path
-  const floor=new THREE.Mesh(new THREE.PlaneGeometry(34,34),
+  // Floors: base, corridor runner, per-room tint
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(OUTER*2+1,46),
     new THREE.MeshStandardMaterial({color:0xe9dfca,roughness:.95}));
-  floor.rotation.x=-Math.PI/2; floor.receiveShadow=true; scene.add(floor);
-  const rug=new THREE.Mesh(new THREE.PlaneGeometry(4.4,27),
+  floor.rotation.x=-Math.PI/2; floor.position.z=-7.5; floor.receiveShadow=true; scene.add(floor);
+  const runner=new THREE.Mesh(new THREE.PlaneGeometry(CORR*2-.3,44),
     new THREE.MeshStandardMaterial({color:0xdfd2b8,roughness:1}));
-  rug.rotation.x=-Math.PI/2; rug.position.set(0,.01,0); rug.receiveShadow=true; scene.add(rug);
+  runner.rotation.x=-Math.PI/2; runner.position.set(0,.012,-7.5); runner.receiveShadow=true; scene.add(runner);
 
-  // Walls (room 30 x 30, entrance gap at south centre)
   const wallMat=new THREE.MeshStandardMaterial({color:0xf7f1e3,roughness:.95});
-  function wall(x,z,w,d){
-    const m=new THREE.Mesh(new THREE.BoxGeometry(w,4.6,d),wallMat);
-    m.position.set(x,2.3,z); m.receiveShadow=true; scene.add(m);
+  const trimMat=new THREE.MeshStandardMaterial({color:NAVY,roughness:.7});
+  function wall(x,z,w,d,mat){
+    const m=new THREE.Mesh(new THREE.BoxGeometry(w,WALL_H,d),mat||wallMat);
+    m.position.set(x,WALL_H/2,z); m.receiveShadow=true; m.castShadow=true; scene.add(m);
     colliders.push({minX:x-w/2,maxX:x+w/2,minZ:z-d/2,maxZ:z+d/2});
+    return m;
   }
-  wall(0,-15,30.4,.4); wall(-15,0,.4,30.4); wall(15,0,.4,30.4);
-  wall(-8.6,15,12.8,.4); wall(8.6,15,12.8,.4); // entrance gap x in [-2.2,2.2]
-
-  // Welcome sign over entrance + back wall brand
   function sign(lines,w,h,x,y,z,ry,opts){
     const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),
       new THREE.MeshStandardMaterial({map:textTexture(lines,opts),roughness:.9}));
     m.position.set(x,y,z); m.rotation.y=ry; scene.add(m); return m;
   }
-  sign([{text:'Whole Way Kits',size:46,bold:true},{text:'every kit $9.90 · one-time',size:28,color:'#C75B2B'}],
-       8,5,0,2.6,-14.75,0);
-  sign([{text:'Welcome in',size:44,bold:true}],4,2.5,0,3.4,14.75,Math.PI);
 
-  // Zone signs + stands
-  const perZone=[0,0,0,0];
-  ZONES.forEach(z=>{
-    sign([{text:z.name,size:36,bold:true,color:'#fffdf8'}],6.4,4,z.x,3.5,-14.7,0,
-         {bg:'#'+z.color.toString(16).padStart(6,'0'),bar:'#F4EFE6'});
+  // Outer shell: end wall, side walls, entrance wall with gap
+  wall(0,-29.8,OUTER*2+.4,.4);
+  wall(-OUTER,-7.5,.4,45); wall(OUTER,-7.5,.4,45);
+  wall(-5.8,14.6,7.6,.4); wall(5.8,14.6,7.6,.4);   // entrance gap x in [-2,2]
+  sign([{text:'Whole Way Kits',size:46,bold:true},{text:'eleven rooms · every kit $9.90',size:27,color:'#C75B2B'}],
+       7.6,4.4,0,2.5,-29.55,0);
+  sign([{text:'Welcome in',size:44,bold:true}],3.8,2.3,0,3.3,14.35,Math.PI);
+
+  // Partition walls between rows (both sides) + room floor tints
+  for(let i=0;i<ROWS;i++){
+    const zc=rowZ(i), zTop=zc+DEPTH/2, zBot=zc-DEPTH/2;
+    [-1,1].forEach(side=>{
+      const hasRoom=PRODUCTS.some(p=>p.side===side&&p.row===i);
+      const tint=new THREE.Mesh(new THREE.PlaneGeometry(OUTER-CORR,DEPTH),
+        new THREE.MeshStandardMaterial({color:hasRoom?(i%2?0xefe4cf:0xe7dcc4):0xe2d7bf,roughness:1}));
+      tint.rotation.x=-Math.PI/2;
+      tint.position.set(side*(CORR+(OUTER-CORR)/2),.008,zc);
+      tint.receiveShadow=true; scene.add(tint);
+      if(i<ROWS-1) wall(side*(CORR+(OUTER-CORR)/2), zBot, OUTER-CORR, .3);
+      if(i===0) wall(side*(CORR+(OUTER-CORR)/2), zTop, OUTER-CORR, .3);
+    });
+  }
+
+  // Corridor walls with a door gap per room (solid where no room)
+  [-1,1].forEach(side=>{
+    let cursor=14.6; // from entrance wall down to end wall
+    const doors=PRODUCTS.filter(p=>p.side===side).map(p=>p.z).sort((a,b)=>b-a);
+    const segments=[];
+    doors.forEach(zc=>{
+      segments.push([zc+0.95,cursor]);   // solid from door top edge up to cursor
+      cursor=zc-0.95;
+    });
+    segments.push([-29.8,cursor]);
+    segments.forEach(([z1,z2])=>{
+      if(z2-z1<.05)return;
+      wall(side*CORR,(z1+z2)/2,.3,z2-z1);
+    });
+    // lintels above doors
+    doors.forEach(zc=>{
+      const lin=new THREE.Mesh(new THREE.BoxGeometry(.3,WALL_H-2.6,1.9),wallMat);
+      lin.position.set(side*CORR,2.6+(WALL_H-2.6)/2,zc); scene.add(lin);
+    });
   });
-  PRODUCTS.forEach(p=>{
-    const z=ZONES[p.zone], i=perZone[p.zone]++;
-    const col=i%2, row=Math.floor(i/2);
-    const x=z.x+(col?1.55:-1.55), zz=-10.5+row*6.4;
-    const group=new THREE.Group(); group.position.set(x,0,zz);
-    const base=new THREE.Mesh(new THREE.BoxGeometry(1.7,1.05,1.1),
+
+  // Each room: door (open), nameplate, scene picture, stand, selling panel
+  PRODUCTS.forEach((p,idx)=>{
+    const side=p.side, zc=p.z;
+    const accent=idx%3===0?TERRA:(idx%3===1?NAVY:SAGE);
+    const accentCss='#'+accent.toString(16).padStart(6,'0');
+
+    // door frame + open door leaf (hinged, swung into the room)
+    [-0.95,0.95].forEach(dz=>{
+      const post=new THREE.Mesh(new THREE.BoxGeometry(.36,2.6,.16),trimMat);
+      post.position.set(side*CORR,1.3,zc+dz); post.castShadow=true; scene.add(post);
+    });
+    const hinge=new THREE.Group(); hinge.position.set(side*CORR,0,zc-0.9);
+    const leaf=new THREE.Mesh(new THREE.BoxGeometry(.07,2.5,1.78),
+      new THREE.MeshStandardMaterial({color:accent,roughness:.6}));
+    leaf.position.set(0,1.25,.89); leaf.castShadow=true; hinge.add(leaf);
+    const knob=new THREE.Mesh(new THREE.SphereGeometry(.06,10,8),
+      new THREE.MeshStandardMaterial({color:0xc9a86a,roughness:.35,metalness:.6}));
+    knob.position.set(-side*.09,1.15,1.62); hinge.add(knob);
+    hinge.rotation.y=side*1.95; scene.add(hinge);   // open flat-ish against room wall
+
+    // nameplate above the door, corridor side + room side
+    const plate=[{text:p.title,size:40,bold:true,color:'#fffdf8'}];
+    sign(plate,3.4,1.05,side*(CORR-.18),3.35,zc,side<0?Math.PI/2:-Math.PI/2,
+         {w:768,h:220,y0:118,bg:accentCss,bar:'#F4EFE6'});
+    sign(plate,3.4,1.05,side*(CORR+.18),3.35,zc,side<0?-Math.PI/2:Math.PI/2,
+         {w:768,h:220,y0:118,bg:accentCss,bar:'#F4EFE6'});
+
+    // scene picture on the outer wall, framed
+    const frame=new THREE.Mesh(new THREE.BoxGeometry(.1,3.1,5.0),trimMat);
+    frame.position.set(side*(OUTER-.22),2.0,zc); scene.add(frame);
+    const pic=new THREE.Mesh(new THREE.PlaneGeometry(4.7,2.85),
+      new THREE.MeshStandardMaterial({roughness:.85}));
+    texLoader.load(p.img,t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;pic.material.map=t;pic.material.needsUpdate=true;});
+    pic.position.set(side*(OUTER-.3),2.0,zc);
+    pic.rotation.y=side<0?Math.PI/2:-Math.PI/2;
+    scene.add(pic);
+
+    // selling-point panel on the partition wall
+    sign([{text:p.title,size:34,bold:true},
+          {text:p.blurb,size:25,color:'#5a5142'},
+          {text:'$9.90 · one-time · instant download',size:27,color:'#C75B2B',bold:true}],
+         4.6,2.9,side*5.8,2.1,zc-DEPTH/2+.18,0,{bar:accentCss});
+
+    // stand in the middle of the room
+    const group=new THREE.Group(); group.position.set(p.x,0,zc);
+    const base=new THREE.Mesh(new THREE.BoxGeometry(1.8,1.05,1.15),
       new THREE.MeshStandardMaterial({color:NAVY,roughness:.7}));
     base.position.y=.52; base.castShadow=true; base.receiveShadow=true; group.add(base);
-    const top=new THREE.Mesh(new THREE.BoxGeometry(1.85,.09,1.25),
-      new THREE.MeshStandardMaterial({color:z.color,roughness:.55}));
+    const top=new THREE.Mesh(new THREE.BoxGeometry(1.95,.09,1.3),
+      new THREE.MeshStandardMaterial({color:accent,roughness:.55}));
     top.position.y=1.09; top.castShadow=true; group.add(top);
-    const card=new THREE.Mesh(new THREE.PlaneGeometry(1.9,1.19),
+    const card=new THREE.Mesh(new THREE.PlaneGeometry(2.0,1.25),
       new THREE.MeshStandardMaterial({map:textTexture([
         {text:p.title,size:33,bold:true},
         {text:'$9.90 · one-time',size:30,color:'#C75B2B',bold:true},
-      ],{bar:'#'+z.color.toString(16).padStart(6,'0')}),roughness:.85,side:THREE.DoubleSide}));
-    card.position.y=1.95; card.castShadow=true; group.add(card);
-    const post=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.8),
+      ],{bar:accentCss}),roughness:.85,side:THREE.DoubleSide}));
+    card.position.y=2.0; card.rotation.y=side<0?Math.PI/2:-Math.PI/2; card.castShadow=true; group.add(card);
+    const post=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.85),
       new THREE.MeshStandardMaterial({color:0x8a7a5c,roughness:.6}));
-    post.position.y=1.45; group.add(post);
+    post.position.y=1.5; group.add(post);
     scene.add(group);
-    colliders.push({minX:x-1.05,maxX:x+1.05,minZ:zz-.8,maxZ:zz+.8});
-    stands.push({...p,x,z:zz,hit:[base,top,card]});
-    [base,top,card].forEach(m=>m.userData.product=p);
-  });
+    colliders.push({minX:p.x-1.05,maxX:p.x+1.05,minZ:zc-.8,maxZ:zc+.8});
+    stands.push({...p,hit:[base,top,card,pic]});
+    [base,top,card,pic].forEach(m=>m.userData.product=p);
 
-  // A few planters for warmth
-  [[-13.5,-13.5],[13.5,-13.5],[-13.5,12.5],[13.5,12.5],[0,-13.8]].forEach(([x,z])=>{
-    const pot=new THREE.Mesh(new THREE.CylinderGeometry(.55,.42,.8,14),
+    // planter in the far corner
+    const px=side*(OUTER-1.0), pz=zc+DEPTH/2-.9;
+    const pot=new THREE.Mesh(new THREE.CylinderGeometry(.5,.38,.75,14),
       new THREE.MeshStandardMaterial({color:TERRA,roughness:.8}));
-    pot.position.set(x,.4,z); pot.castShadow=true; scene.add(pot);
-    const bush=new THREE.Mesh(new THREE.SphereGeometry(.75,14,12),
-      new THREE.MeshStandardMaterial({color:0x7A8B6F,roughness:1}));
-    bush.position.set(x,1.35,z); bush.castShadow=true; scene.add(bush);
-    colliders.push({minX:x-.7,maxX:x+.7,minZ:z-.7,maxZ:z+.7});
+    pot.position.set(px,.37,pz); pot.castShadow=true; scene.add(pot);
+    const bush=new THREE.Mesh(new THREE.SphereGeometry(.68,14,12),
+      new THREE.MeshStandardMaterial({color:SAGE,roughness:1}));
+    bush.position.set(px,1.25,pz); bush.castShadow=true; scene.add(bush);
+    colliders.push({minX:px-.65,maxX:px+.65,minZ:pz-.65,maxZ:pz+.65});
   });
 
   addEventListener('resize',()=>{
@@ -273,7 +363,7 @@ function build(){
 }
 
 function collides(x,z){
-  const r=.38;
+  const r=.36;
   return colliders.some(c=>x>c.minX-r&&x<c.maxX+r&&z>c.minZ-r&&z<c.maxZ+r);
 }
 
@@ -288,24 +378,32 @@ function animate(){
     f+=-joyVec.y; s+=joyVec.x;
     const len=Math.hypot(f,s);
     if(len>0.01){
-      const sp=3.4*dt/Math.max(1,len);
+      const sp=3.6*dt/Math.max(1,len);
       const sin=Math.sin(player.yaw), cos=Math.cos(player.yaw);
       const dx=(-sin*f+cos*s)*sp, dz=(-cos*f-sin*s)*sp;
       if(!collides(player.pos.x+dx,player.pos.z))player.pos.x+=dx;
       if(!collides(player.pos.x,player.pos.z+dz))player.pos.z+=dz;
-      player.pos.x=Math.max(-14.4,Math.min(14.4,player.pos.x));
-      player.pos.z=Math.max(-14.4,Math.min(14.4,player.pos.z));
+      player.pos.x=Math.max(-OUTER+.5,Math.min(OUTER-.5,player.pos.x));
+      player.pos.z=Math.max(-29.2,Math.min(14.1,player.pos.z));
     }
   }
   camera.position.copy(player.pos);
   camera.rotation.order='YXZ'; camera.rotation.y=player.yaw; camera.rotation.x=player.pitch;
 
-  // nearest stand prompt
-  nearest=null; let best=3.1;
+  // which room are we in / nearest stand prompt
+  currentRoom=PRODUCTS.find(p=>
+    Math.sign(player.pos.x)===p.side && Math.abs(player.pos.x)>CORR &&
+    Math.abs(player.pos.z-p.z)<DEPTH/2) || null;
+  const tag=document.getElementById('roomTag');
+  if(currentRoom){ tag.textContent=currentRoom.title+' — $9.90'; tag.style.display='block'; }
+  else tag.style.display='none';
+
+  nearest=null; let best=3.4;
   for(const st of stands){
     const d=Math.hypot(st.x-player.pos.x,st.z-player.pos.z);
     if(d<best){best=d;nearest=st;}
   }
+  if(!nearest&&currentRoom)nearest=stands[PRODUCTS.indexOf(currentRoom)];
   const prompt=document.getElementById('prompt');
   if(nearest&&!panelOpen){
     prompt.textContent='View: '+nearest.title+' — $9.90';
@@ -318,45 +416,52 @@ function animate(){
 function openPanel(p){
   panelOpen=true;
   document.getElementById('panelTitle').textContent=p.title;
-  document.getElementById('panelText').innerHTML='';
-  const span=document.createElement('span');
-  span.textContent=p.blurb+' ';
+  const img=document.getElementById('panelImg');
+  img.src=p.img; img.alt=p.title+' scene';
+  const txt=document.getElementById('panelText'); txt.innerHTML='';
+  const span=document.createElement('span'); span.textContent=p.blurb+' ';
   const price=document.createElement('span'); price.className='price';
   price.textContent='$9.90 one-time, instant download.';
-  document.getElementById('panelText').append(span,price);
+  txt.append(span,price);
   document.getElementById('panelLink').href=p.page;
   document.getElementById('panel').style.display='block';
   if(document.pointerLockElement)document.exitPointerLock();
 }
 function closePanel(){panelOpen=false;document.getElementById('panel').style.display='none';}
+function goEntrance(){player.pos.set(0,1.65,13.5);player.yaw=0;player.pitch=0;closePanel();}
+function goRoom(p){
+  closePanel();
+  player.pos.set(0,1.65,p.z);                       // corridor, in front of the door
+  player.yaw=p.side<0?Math.PI/2:-Math.PI/2;         // face into the room
+  player.pitch=0;
+}
+
+// Destination buttons: entrance + all 11 rooms
+const destBar=document.getElementById('destBar');
+const mkBtn=(label,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=label;
+  b.addEventListener('click',fn);destBar.appendChild(b);};
+mkBtn('⌂ Entrance',goEntrance);
+PRODUCTS.forEach(p=>mkBtn((p.side<0?'← ':'→ ')+p.short,()=>goRoom(p)));
+mkBtn('↩ Return',goEntrance);
 
 function enter(){
   if(started)return; started=true;
   try{ build(); }
   catch(e){
     document.getElementById('intro').innerHTML=
-      '<div class="card"><h1>The 3D room could not start</h1><p class="lede">Your browser may not support WebGL. No problem — everything is on the normal pages.</p><a class="btn" href="index.html">Browse the kits</a></div>';
+      '<div class="card"><h1>The 3D rooms could not start</h1><p class="lede">Your browser may not support WebGL. No problem — everything is on the normal pages.</p><a class="btn" href="index.html">Browse the kits</a></div>';
     return;
   }
   document.getElementById('intro').style.display='none';
   document.getElementById('scene').style.display='block';
   document.getElementById('hudTop').style.display='flex';
-  document.getElementById('destBar').style.display='flex';
+  destBar.style.display='flex';
   document.getElementById('routeMap').style.display='block';
   if(matchMedia('(pointer:coarse)').matches)document.getElementById('joy').style.display='block';
 }
 
 document.getElementById('enterBtn').addEventListener('click',enter);
-document.querySelectorAll('#destBar button').forEach(b=>b.addEventListener('click',()=>{
-  const go=b.dataset.go; closePanel();
-  if(go==='entrance'){player.pos.set(0,1.65,13.5);player.yaw=0;}
-  else if(go==='hall'){player.pos.set(0,1.65,6);player.yaw=0;}
-  else{player.pos.set(ZONES[+go].x,1.65,2.5);player.yaw=0;}
-  player.pitch=0;
-}));
-document.getElementById('homeBtn').addEventListener('click',()=>{
-  player.pos.set(0,1.65,13.5); player.yaw=0; player.pitch=0; closePanel();
-});
+document.getElementById('homeBtn').addEventListener('click',goEntrance);
 document.getElementById('panelClose').addEventListener('click',closePanel);
 document.getElementById('prompt').addEventListener('click',()=>{if(nearest)openPanel(nearest);});
 document.getElementById('lockBtn').addEventListener('click',()=>{
@@ -371,7 +476,7 @@ addEventListener('keydown',e=>{
 });
 addEventListener('keyup',e=>keys[e.code]=false);
 
-// Drag to look + click stand (distinguish drag from click)
+// Drag to look + click stand/picture (distinguish drag from click)
 let drag=null;
 addEventListener('pointerdown',e=>{
   if(!started||e.target.closest('button,a,#panel,#joy'))return;
