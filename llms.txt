@@ -19,3 +19,4 @@
 
 ## Free tool
 - [Free Wedding Budget Calculator](https://trygeoaudit.com/wedding-budget-calculator.html): guest count and costs in, total and cost per guest out. No sign-up.
+- 今日AI案例（每日5条真实AI用法，附来源）: https://trygeoaudit.com/ai-cases.html
