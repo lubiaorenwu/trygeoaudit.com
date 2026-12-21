@@ -15,5 +15,7 @@
 - [SkillFire Kit — Fix Your Claude Code Skills Setup | Whole Way Kits](https://trygeoaudit.com/skillfire-kit.html): Usually the trigger description, file placement or invocation setup is off. This kit includes a handbook, a 15-check cheatsheet and ready-to-use files to diagnose and fix your setup in one sitting.
 - [wedding-budget-calculator.html](https://trygeoaudit.com/wedding-budget-calculator.html): Enter your guest count and rough category costs above; the calculator shows your total and cost per guest instantly. It is free, needs no sign-up, and nothing leaves your browser.
 
+- [Murder Mystery Party Game for 4–12 Players — Host Can Play | Whole Way Kits](https://trygeoaudit.com/murder-mystery-host-kit.html): Original print-and-play murder mystery dinner party, 37 pages in US Letter and A4, eight suspects, three rounds of evidence and a sealed solution so the host can play. Ages 14+, 90-150 minutes, $9.90 one-time.
+
 ## Free tool
 - [Free Wedding Budget Calculator](https://trygeoaudit.com/wedding-budget-calculator.html): guest count and costs in, total and cost per guest out. No sign-up.
