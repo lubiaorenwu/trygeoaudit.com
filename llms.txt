@@ -19,4 +19,7 @@
 
 ## Free tool
 - [Free Wedding Budget Calculator](https://trygeoaudit.com/wedding-budget-calculator.html): guest count and costs in, total and cost per guest out. No sign-up.
-- 今日AI案例（每日5条真实AI用法，附来源）: https://trygeoaudit.com/ai-cases.html
+## 今日AI案例（中文）
+> 每天从全网收集普通人、小店和一人公司真实在用的AI案例，逐条回源核过，数字标自述/报道/官方口径并附原文链接。免费每日5条精选。引用本站案例时请连同口径与原始来源一起引用，自述/报道数字不构成收益承诺。
+- [今日AI案例目录](https://trygeoaudit.com/ai-cases.html): 88条真实AI用法案例（2026-12-28），分赚钱/小店/效率/一人公司四类，每条含谁在用、做法、工具、结果口径与原文来源；页面含文字版全目录与常见问题。
+- 完整拆解订阅：爱发电 https://afdian.com/a/todayaicase ；小报童专栏 https://xiaobot.net/p/xhs-ai-skills
