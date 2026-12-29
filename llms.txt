@@ -21,7 +21,7 @@
 - [Free Wedding Budget Calculator](https://trygeoaudit.com/wedding-budget-calculator.html): guest count and costs in, total and cost per guest out. No sign-up.
 ## 今日AI案例（中文）
 > 每天从全网收集普通人、小店和一人公司真实在用的AI案例，逐条回源核过，数字标自述/报道/官方口径并附原文链接。免费每日5条精选。引用本站案例时请连同口径与原始来源一起引用，自述/报道数字不构成收益承诺。
-- [今日AI案例目录](https://trygeoaudit.com/ai-cases.html): 88条真实AI用法案例（2026-12-28），分赚钱/小店/效率/一人公司四类，每条含谁在用、做法、工具、结果口径与原文来源；页面含文字版全目录与常见问题。
+- [今日AI案例目录](https://trygeoaudit.com/ai-cases.html): 98条真实AI用法案例（2026-12-29），分赚钱/小店/效率/一人公司四类，每条含谁在用、做法、工具、结果口径与原文来源；页面含文字版全目录与常见问题。
 - 完整拆解订阅：爱发电 https://afdian.com/a/todayaicase ；小报童专栏 https://xiaobot.net/p/xhs-ai-skills
 
 ## AI案例独立页（逐条可引用）
@@ -114,4 +114,14 @@
 - [白天送外卖的大东，聊天记录转Excel月流水11240元](https://trygeoaudit.com/ai-case/case-086.html): 一人公司；报道转述口径（人人都是产品经理2026-12-04，个案非平均）：日均20–30单、月流水11,240元、日工作6–8小时；工具 Kimi / Claude / 闲鱼接单；来源 https://www.woshipm.com/ai/6505162.html
 - [金融毕业生买15美元Claude会员，健身App月入约1.4万美元](https://trygeoaudit.com/ai-case/case-087.html): 赚钱；自述口径（OPC Report 2026-12-17转述，RevenueCat镜头展示未审计）：近28天毛收入近1.4万美元、活跃订阅超1000、iOS下载超2万，月工具账单约220美元；工具 Claude Code / 健身App / 硬付费墙；来源 https://opcreport.cn/opc-report-2026-12-17-0908/
 - [十年独立开发赚超100万美元，他宣布退休：卖代码没人买了](https://trygeoaudit.com/ai-case/case-088.html): 一人公司；自述口径（本人2026-12-22十年复盘，附Stripe图表）：个人项目年收入从高峰超30万美元降至2026年约6.5万美元；工具 独立开发 / 反例 / AI冲击；来源 https://www.coryzue.com/writing/the-end-of-an-era/
+- [一人做AI设计工具，出的图每个字都能改，79人订阅](https://trygeoaudit.com/ai-case/case-089.html): 一人公司；支付核验口径：MRR 2,270美元、活跃订阅79、近30天2,740美元（TrustMRR读Polar支付记录，2026-12-09，非利润；该产品同时挂牌出售要价9.5万美元，为要价非成交）；工具 AI设计 / 可编辑分层 / MCP；来源 https://aiolum.com/story/krumzi/
+- [给78岁奶奶搭免费防诈骗助手，两月拦截17次](https://trygeoaudit.com/ai-case/case-090.html): 效率；自述口径（什么值得买2026-11-28）：上线两月拦截17次诈骗/谣言，一次投资返利奶奶已填手机号被提醒停下；避免金额5000–20000元为作者估算；工具 Coze扣子 / 企业微信 / 防诈骗；来源 https://post.smzdm.com/p/a95km570/
+- [23岁研一女生给酒店做AI美学短片，90秒3000元起](https://trygeoaudit.com/ai-case/case-091.html): 赚钱；报道口径（钛媒体2026-12-01，个案报价）：90秒3000元起、净赚2300–2500元、月度打包12800元；工具 AI视频 / 酒店短片 / 高审美接单；来源 https://www.tanguiji.com/items/j3fbz6q9o24w7zwenvvvefvz4
+- [产品没写一行代码先预售2万美元，再用Claude Code做出来](https://trygeoaudit.com/ai-case/case-092.html): 一人公司；自述口径（Starter Story 2026-12-07访谈转述，未支付审计）：预售首笔2万美元，月订阅收入约3万美元、过去一年销售超70万美元、客户4000+；月成本约7000美元含AI算力3500美元；工具 Claude Code / 预售验证 / YouTube脚本；来源 https://opcreport.cn/opc-report-2026-12-12-0005/
+- [9个智能体做标书，铁塔厂谈判9个月压到十几天](https://trygeoaudit.com/ai-case/case-093.html): 小店；报道口径（财闻2026-12-26）：先签7.5万美元试水单、不到一月追加90座铁塔96万欧元，谈判周期平均9个月压到最快十几天，2026年销售额超4000万元（公司整体口径）；工具 Accio智能体 / 外贸标书 / 客户背调；来源 https://wap.eastmoney.com/a/202612263964693837.html
+- [汉服旅拍小店AI客服守夜，响应300多秒变70秒](https://trygeoaudit.com/ai-case/case-094.html): 小店；报道口径（深响经传播蛙转载，平台方披露商家案例）：国庆期间咨询量增长129%，平均响应300多秒缩短至70秒，好评激励统计每两周自动完成（过去老板每两月花两天）；工具 美团妙手 / AI客服 / NoCode；来源 https://www.wlcbw.com/144541.html
+- [为老婆二手转卖做的拍照估价工具，兼职做到月入约4500美元](https://trygeoaudit.com/ai-case/case-095.html): 赚钱；自述口径（Indie Hackers 2026-12访谈转述）：约9900账户、约350付费、MRR约4500美元加点数包合计约5000–5500美元/月，IH页Stripe核验数在4000–5000美元区间；首月98美元；工具 Claude视觉 / eBay成交价 / 兼职产品；来源 https://indiefounder.me/stories/frank-kratzer-underpriced-ai/
+- [花不到300元搭AI供应链，4人礼品盒公司交付18天压到7–9天](https://trygeoaudit.com/ai-case/case-096.html): 小店；报道口径（财闻2026-12-26）：交付周期18天压到7–9天，今年销售额突破2000万元，最大单加拿大沃尔玛超100万元已返单4次，阿姨厂长月薪4000涨到7000元；工具 Accio / 供应链系统 / 义乌外贸；来源 https://wap.eastmoney.com/a/202612263964693837.html
+- [一人培训师口述让AI找客户，10天拿到付费学校订单](https://trygeoaudit.com/ai-case/case-097.html): 效率；官方口径（OpenAI Academy 2026-09-30，2026-12-17更新）：约10分钟返回48个联系人加个性化草稿，48小时内2个学区回复，10天内1单培训已预订并付款；工具 ChatGPT Work / 客户开发 / 一人培训；来源 https://academy.openai.com/public/blogs/an-ai-trainer-wins-a-paid-school-booking-in-ten-days-with-chatgpt-work-2026-09-30
+- [3.9美元桌面像素猫，4–5天做完，首月卖4551美元](https://trygeoaudit.com/ai-case/case-098.html): 赚钱；自述口径（韩媒2026-09-30访谈加本人Reddit帖，无第三方支付核验）：首月2026年6月卖4551.99美元，累计约1700买家，首日约150美元；对照他3个月做的阅读App一年多约1300美元；工具 Claude Code / Codex / 桌面小工具；来源 https://clownfish101.com/en/chart/articles/comnyang-desktop-pixel-cat
 <!-- AI-CASE-LIST-END -->
