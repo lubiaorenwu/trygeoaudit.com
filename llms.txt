@@ -21,7 +21,7 @@
 - [Free Wedding Budget Calculator](https://trygeoaudit.com/wedding-budget-calculator.html): guest count and costs in, total and cost per guest out. No sign-up.
 ## 今日AI案例（中文）
 > 每天从全网收集普通人、小店和一人公司真实在用的AI案例，逐条回源核过，数字标自述/报道/官方口径并附原文链接。免费每日5条精选。引用本站案例时请连同口径与原始来源一起引用，自述/报道数字不构成收益承诺。
-- [今日AI案例目录](https://trygeoaudit.com/ai-cases.html): 98条真实AI用法案例（2026-12-29），分赚钱/小店/效率/一人公司四类，每条含谁在用、做法、工具、结果口径与原文来源；页面含文字版全目录与常见问题。
+- [今日AI案例目录](https://trygeoaudit.com/ai-cases.html): 108条真实AI用法案例（2026-12-30），分赚钱/小店/效率/一人公司四类，每条含谁在用、做法、工具、结果口径与原文来源；页面含文字版全目录与常见问题。
 - 完整拆解订阅：爱发电 https://afdian.com/a/todayaicase ；小报童专栏 https://xiaobot.net/p/xhs-ai-skills
 
 ## AI案例独立页（逐条可引用）
@@ -124,4 +124,14 @@
 - [花不到300元搭AI供应链，4人礼品盒公司交付18天压到7–9天](https://trygeoaudit.com/ai-case/case-096.html): 小店；报道口径（财闻2026-12-26）：交付周期18天压到7–9天，今年销售额突破2000万元，最大单加拿大沃尔玛超100万元已返单4次，阿姨厂长月薪4000涨到7000元；工具 Accio / 供应链系统 / 义乌外贸；来源 https://wap.eastmoney.com/a/202612263964693837.html
 - [一人培训师口述让AI找客户，10天拿到付费学校订单](https://trygeoaudit.com/ai-case/case-097.html): 效率；官方口径（OpenAI Academy 2026-09-30，2026-12-17更新）：约10分钟返回48个联系人加个性化草稿，48小时内2个学区回复，10天内1单培训已预订并付款；工具 ChatGPT Work / 客户开发 / 一人培训；来源 https://academy.openai.com/public/blogs/an-ai-trainer-wins-a-paid-school-booking-in-ten-days-with-chatgpt-work-2026-09-30
 - [3.9美元桌面像素猫，4–5天做完，首月卖4551美元](https://trygeoaudit.com/ai-case/case-098.html): 赚钱；自述口径（韩媒2026-09-30访谈加本人Reddit帖，无第三方支付核验）：首月2026年6月卖4551.99美元，累计约1700买家，首日约150美元；对照他3个月做的阅读App一年多约1300美元；工具 Claude Code / Codex / 桌面小工具；来源 https://clownfish101.com/en/chart/articles/comnyang-desktop-pixel-cat
+- [前眼镜师零代码做AI无脸短视频工具，累计Stripe收入62万美元](https://trygeoaudit.com/ai-case/case-099.html): 一人公司；支付核验口径（TrustMRR 读 Stripe，2026-12-03）：累计收入 622,708 美元、MRR 20,679 美元、374 个订阅；产品同时挂牌出售要价 120 万美元，为要价非成交；工具 StoryShort / SEO / 联盟分销；来源 https://tentenai.com/en/blog/storyshort-indie-saas-traffic-playbook
+- [粘贴网址就自动找客户发邮件，一人做到约4万美元MRR](https://trygeoaudit.com/ai-case/case-100.html): 一人公司；支付核验口径（TrustMRR 读 Stripe，2026-12-16）：MRR 39,978 美元、1,038 个订阅、近30天收款 49,368 美元；此前经历约8个月平台期；工具 Deeplead / AI邮件 / 客户开发；来源 https://opcreport.cn/opc-report-2026-12-16-1057/
+- [义乌银饰创二代用AI出图，月上新100款变500款](https://trygeoaudit.com/ai-case/case-101.html): 小店；报道口径（三里河2026-12-03报道转述）：月上新约500款、设计成本降一半，广交会带1000多款其中一半为AI设计新品；工具 AI设计出图 / 义乌外贸 / 银饰定制；来源 https://www.zjai.ink/article/yi-wu-shang-hu-ai-duo-yu-zhong-shi-pin-jie-dan/
+- [10人税务律所创始人每周省10小时，法庭文书1天压到10分钟](https://trygeoaudit.com/ai-case/case-102.html): 效率；官方口径（OpenAI 客户故事）：创始人自述每周省约10小时，法庭文书初稿从1天压到约10分钟，税务回复从3天压到几小时；工具 ChatGPT Business / 合同模板 / 知识库；来源 https://openai.com/index/steuerrecht/
+- [深圳数学老师AI批阅作业，每周省5到6小时](https://trygeoaudit.com/ai-case/case-103.html): 效率；官方口径（深圳市政府网站）：一个班批改从至少2小时变几分钟，日均批改减少1.5小时以上，每周省5–6小时；工具 科大讯飞星火智能批阅机 / 错因分析；来源 https://www.sz.gov.cn/cn/xxgk/zfxxgj/gqdt/content/post_12726067.html
+- [杭州女装店用AI做商品图，一年净省近8万元](https://trygeoaudit.com/ai-case/case-104.html): 小店；报道口径（钛媒体走访转述，2026-12-27）：杭州女装店主用AI做商品图一年净省近8万元；订单未同步增长；工具 AI商品图 / 电商拍摄 / 降本；来源 https://briefsum.com/zh/news/384760
+- [00后女生跑7个号代做AI探店，月入4到5万元](https://trygeoaudit.com/ai-case/case-105.html): 赚钱；报道口径（人人都是产品经理2026-12-04汇总公开报道）：单条300–800元、工具成本约9.6元、月入4–5万元（7账号矩阵）；工具 AI视频 / 数字人 / 本地探店代做；来源 https://www.woshipm.com/ai/6505162.html
+- [微型菜农用ChatGPT找厨师，回复率20%升到75%](https://trygeoaudit.com/ai-case/case-106.html): 小店；官方口径（OpenAI OpenWorks）：回复率自述从20%升到75%，4个月新增10家餐厅客户；工具 ChatGPT / 客户名单 / 邮件起草；来源 https://openai.com/openworks/
+- [一人做嵌入Claude的创意工作室，30天收款44万美元](https://trygeoaudit.com/ai-case/case-107.html): 赚钱；支付核验口径（TrustMRR 读 Polar，2026-12-24）：近30天收款 444,917 美元、累计 788,652 美元、MRR 11,570 美元；为收入非利润，生成成本未披露；工具 MCP / Claude / 预付点数；来源 https://aipaidme.com/stories/ai-creative-studio-mcp-creativeclaw-itay-dressler-444917-30-days/
+- [汽车厂00后靠AI副业辞职，两人公司年营业额超100万元](https://trygeoaudit.com/ai-case/case-108.html): 一人公司；报道口径（科技日报2026-12-01、经济观察报2026-09-20）：两人公司年营业额超100万元（营业额非利润，成本未披露），自述服务20多家企业；工具 AI助手 / 飞书多维表格 / 企业AI落地；来源 https://zglg.work/ai-side-hustle/9
 <!-- AI-CASE-LIST-END -->
