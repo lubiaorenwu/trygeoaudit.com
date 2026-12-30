@@ -21,7 +21,7 @@
 - [Free Wedding Budget Calculator](https://trygeoaudit.com/wedding-budget-calculator.html): guest count and costs in, total and cost per guest out. No sign-up.
 ## 今日AI案例（中文）
 > 每天从全网收集普通人、小店和一人公司真实在用的AI案例，逐条回源核过，数字标自述/报道/官方口径并附原文链接。免费每日5条精选。引用本站案例时请连同口径与原始来源一起引用，自述/报道数字不构成收益承诺。
-- [今日AI案例目录](https://trygeoaudit.com/ai-cases.html): 108条真实AI用法案例（2026-12-30），分赚钱/小店/效率/一人公司四类，每条含谁在用、做法、工具、结果口径与原文来源；页面含文字版全目录与常见问题。
+- [今日AI案例目录](https://trygeoaudit.com/ai-cases.html): 118条真实AI用法案例（2026-12-31），分赚钱/小店/效率/一人公司四类，每条含谁在用、做法、工具、结果口径与原文来源；页面含文字版全目录与常见问题。
 - 完整拆解订阅：爱发电 https://afdian.com/a/todayaicase ；小报童专栏 https://xiaobot.net/p/xhs-ai-skills
 
 ## AI案例独立页（逐条可引用）
@@ -134,4 +134,14 @@
 - [微型菜农用ChatGPT找厨师，回复率20%升到75%](https://trygeoaudit.com/ai-case/case-106.html): 小店；官方口径（OpenAI OpenWorks）：回复率自述从20%升到75%，4个月新增10家餐厅客户；工具 ChatGPT / 客户名单 / 邮件起草；来源 https://openai.com/openworks/
 - [一人做嵌入Claude的创意工作室，30天收款44万美元](https://trygeoaudit.com/ai-case/case-107.html): 赚钱；支付核验口径（TrustMRR 读 Polar，2026-12-24）：近30天收款 444,917 美元、累计 788,652 美元、MRR 11,570 美元；为收入非利润，生成成本未披露；工具 MCP / Claude / 预付点数；来源 https://aipaidme.com/stories/ai-creative-studio-mcp-creativeclaw-itay-dressler-444917-30-days/
 - [汽车厂00后靠AI副业辞职，两人公司年营业额超100万元](https://trygeoaudit.com/ai-case/case-108.html): 一人公司；报道口径（科技日报2026-12-01、经济观察报2026-09-20）：两人公司年营业额超100万元（营业额非利润，成本未披露），自述服务20多家企业；工具 AI助手 / 飞书多维表格 / 企业AI落地；来源 https://zglg.work/ai-side-hustle/9
+- [中国独立开发者卖AI设计Skill库，376个订阅近30天收款1.3万美元](https://trygeoaudit.com/ai-case/case-109.html): 一人公司；支付核验口径（TrustMRR 读 Stripe，2026-12-29）：近30天收入 13,226 美元、MRR 4,849 美元、累计 38,524 美元、376 个活跃订阅；为收入非利润；工具 Skillry / Claude Code / Codex；来源 https://aipaidme.com/stories/ai-agent-design-skills-skillry-yihui-13226-30-days/
+- [非开发者让AI代理管社媒账号，565个订阅](https://trygeoaudit.com/ai-case/case-110.html): 赚钱；支付核验口径（TrustMRR 读 Whop，2026-12-29）：近30天收入 24,110 美元、MRR 30,059 美元、累计 42,790 美元、565 个活跃订阅；为收入非利润，MRR 为订阅折算；工具 PlugKit / MCP / Claude Code；来源 https://aipaidme.com/stories/ai-social-media-agent-plugkit-antoine-blanco-24110-30-days/
+- [18岁没写过代码，AI扫腹肌App做到8587个订阅](https://trygeoaudit.com/ai-case/case-111.html): 赚钱；支付核验口径（TrustMRR 读 RevenueCat，2026-12-27）：近30天收入 65,657 美元、MRR 30,182 美元、累计 291,574 美元、8,587 个活跃订阅；为收入非利润；工具 AbMaxx / Lovable / RevenueCat；来源 https://aipaidme.com/stories/ai-abs-scan-app-abmaxx-lino-leighton-65657-30-days/
+- [个人定制AI圣诞电影，黑客松收入36万美元排第一](https://trygeoaudit.com/ai-case/case-112.html): 赚钱；支付核验口径（TrustMRR 黑客松榜单，2026-12-13）：比赛收入 364,480 美元、7,726 名参赛者中第1；为收入非利润，广告与退款未扣；工具 AI视频 / Claude Code / Meta广告；来源 https://aipaidme.com/stories/ai-christmas-movie-gift-unser-weihnachtsfilm-joshua-364480-contest-revenue/
+- [12分钟赶出2万美元资助申请并中标](https://trygeoaudit.com/ai-case/case-113.html): 效率；官方口径（OpenAI Academy 人物自述）：12 分钟内提交并中标 2 万美元，用于儿童家庭艺术教育；工具 ChatGPT / 旧申请书复用；来源 https://academy.openai.com/public/blogs/twelve-minutes-to-fund-the-arts
+- [老年公寓一线员工零代码搭养老系统，年省730小时清单活](https://trygeoaudit.com/ai-case/case-114.html): 效率；报道口径（《中国企业家》2026-12 转述，项目团队测算）：仅手工工作清单年省约 730 小时；漏药、体征异常由滞后1–3天变当天发现；工具 千问办公 / 钉钉任务清单；来源 https://k.sina.com.cn/article_1193725273_4726cd5900102sqzv.html
+- [内衣品牌法国拍摄98万变1500元Token，双11同比增70%](https://trygeoaudit.com/ai-case/case-115.html): 小店；报道口径（新闻晨报2026-11-30，创始人自述）：8–10月上新770链接、动销率约50%升至90%以上、视觉成本估算近1000万降至29.6万、25款40色系列Token约1500元、双11同比+70%；工具 千问办公电商版 / 品牌知识库；来源 https://stock.10jqka.com.cn/20261130/c682378736.shtml
+- [阳江剪刀商给AI排夜班出设计，业绩50万做到300万](https://trygeoaudit.com/ai-case/case-116.html): 小店；报道口径（第一财经2026-12-28，商家自述）：单款算力七八毛、AI设计100多款、插花剪一月卖五六万件、两年业绩50万到300万（自述归因AI，无对照）；工具 Accio / AI夜班设计；来源 https://finance.sina.com.cn/roll/2026-12-28/doc-inkfsxcz5117344.shtml
+- [00后回镇卖防水，AI解开太阳能因子拿下法国客户110万订单](https://trygeoaudit.com/ai-case/case-117.html): 小店；报道口径（网易2026-12-24 真牛奖报道）：法国客户累计下单近110万元、隔两三周返单2万平方米；国际站外贸额去年1000万到今年4000万为报道转述；工具 Accio / 飞书知识库 / 阿里国际站；来源 https://www.163.com/dy/article/LF7U0HUD05118513.html
+- [杭州餐酒吧老板算账4小时压到半小时](https://trygeoaudit.com/ai-case/case-118.html): 小店；报道口径（网易2026-12-10 转述门店口径）：数据处理近4小时缩至半小时以内；再开3家店为老板计划；工具 千问办公餐饮版 / 客如云收银；来源 https://www.163.com/dy/article/LDSN64KB0519AT9B.html
 <!-- AI-CASE-LIST-END -->
