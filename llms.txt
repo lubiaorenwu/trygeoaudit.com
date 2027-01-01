@@ -21,7 +21,7 @@
 - [Free Wedding Budget Calculator](https://trygeoaudit.com/wedding-budget-calculator.html): guest count and costs in, total and cost per guest out. No sign-up.
 ## 今日AI案例（中文）
 > 每天从全网收集普通人、小店和一人公司真实在用的AI案例，逐条回源核过，数字标自述/报道/官方口径并附原文链接。免费每日5条精选。引用本站案例时请连同口径与原始来源一起引用，自述/报道数字不构成收益承诺。
-- [今日AI案例目录](https://trygeoaudit.com/ai-cases.html): 128条真实AI用法案例（2027-01-01），分赚钱/小店/效率/一人公司四类，每条含谁在用、做法、工具、结果口径与原文来源；页面含文字版全目录与常见问题。
+- [今日AI案例目录](https://trygeoaudit.com/ai-cases.html): 138条真实AI用法案例（2027-01-02），分赚钱/小店/效率/一人公司四类，每条含谁在用、做法、工具、结果口径与原文来源；页面含文字版全目录与常见问题。
 - 完整拆解订阅：爱发电 https://afdian.com/a/todayaicase ；小报童专栏 https://xiaobot.net/p/xhs-ai-skills
 
 ## AI案例独立页（逐条可引用）
@@ -154,4 +154,14 @@
 - [武汉物理老师全班作业批阅从加班到深夜变不到10分钟](https://trygeoaudit.com/ai-case/case-126.html): 效率；报道口径（长江日报实地走访，2026-12-23）：40多份物理作业不到10分钟完成扫描批改，常规题型批阅准确率称为90%（教师口径）；武汉首批50所学校600余班级3万余学生；工具 智能作业批改系统 / 学情报告；来源 https://feng.ifeng.com/c/8z5fUrPi0nc
 - [青州30多年瓶坯工厂配20个智能体，外贸提前完成3000万元年目标](https://trygeoaudit.com/ai-case/case-127.html): 小店；报道口径（《瞭望东方周刊》2026年第26期转述企业口径）：2026年9月提前完成3000万元年度目标，全年预计4000多万元（预计数非已实现）；工具 Accio / 20个外贸智能体；来源 https://finance.sina.com.cn/jjxw/2026-12-26/doc-inkfnkxz5787018.shtml
 - [脱离职场10年的宝妈学AI写作，第一个短剧剧本两三周获7000元](https://trygeoaudit.com/ai-case/case-128.html): 赚钱；报道口径（甲子光年深访，2026-12-28，化名自述）：第一个剧本仅用两三周获7000元收入；后续未再过稿；工具 AI写作课 / 海外短剧剧本；来源 https://tech.ifeng.com/c/8zDqOyIFDWC
+- [前纹身师把照片变纹身转印稿，1762个订阅近30天收款5.76万美元](https://trygeoaudit.com/ai-case/case-129.html): 赚钱；支付核验口径（TrustMRR读RevenueCat+Polar，2026-12-11）：近30天收入57,558美元、MRR 48,716美元、1,762个活跃订阅、累计533,215美元；为收入非利润；工具 Stencil AI / Nano Banana / 父子短视频获客；来源 https://aipaidme.com/stories/tattoo-stencil-app-stencil-ai-simon-turkovic-57558-30-days/
+- [不会写代码的街机厅老板，5300条提示词搭起整店后台](https://trygeoaudit.com/ai-case/case-130.html): 小店；报道口径（Inc.2026-12-23转述本人自述）：发过5300+提示词、500+小时；会员约6,000美元/月经常性收入；2026年前11个月净销售超268,000美元，为整店业绩非AI单独归因；工具 Lovable / 街机厅指挥中心；来源 https://www.inc.com/brian-contreras/video-game-arcade-side-hustle-revenue-first-year-ai-infrastructure/91458561
+- [泳池拆除老板还没离开后院，报价单已发到客户邮箱](https://trygeoaudit.com/ai-case/case-131.html): 小店；自述口径（本人X长文2026-12-19）：第一周拿回6-8小时办公室时间、单份报价省30+分钟、搭建约2小时；非实测平均；工具 Grok机器人 / QuickBooks / CRM；来源 https://aibusinessplays.com/plays/pool-demo-owner-ai-bots-estimates-6-to-8-hours-office-time-first-week/
+- [73岁装修老板把Claude当幕僚长，称每周省20到40小时](https://trygeoaudit.com/ai-case/case-132.html): 效率；自述口径（本人自述、未经审计，2026-12-29整理页含逐项来源表）：称每周在范围/工期/报价上省20-40小时；工具 Claude / QuickBooks / 现场录音转报价；来源 https://adambloom.me/2026/12/29/contractor-ai-chief-of-staff-small-business-lessons/
+- [家族木作厂4人自建7个AI智能体，双语24小时接电话写报价](https://trygeoaudit.com/ai-case/case-133.html): 小店；官方口径（Shopify客户案例，企业自报未独立审计）：查库存约2.5分钟降到约15秒；92%对话解决或转对人；2026年5-10月智能体自写六位数美元报价（原文只说six figures）；工具 Claude / Shopify / n8n / ElevenLabs；来源 https://www.shopify.com/case-studies/white-river-hardwoods
+- [徐州2000亩麦田AI开方，东边70亩比老办法多收近三成](https://trygeoaudit.com/ai-case/case-134.html): 小店；报道口径（徐州日报/中国江苏网2026-12-27）：东70亩用AI比西70亩老办法产量差近三成，少用两遍肥、一遍药；老弱苗区亩产破1300斤（往年不过千）；工具 慧耕耘 / 卫星遥感 / 田间传感器；来源 https://news.jschina.com.cn/yw/202612/t20261227_s6b30e72de4b0ba96baf08617.shtml
+- [温州汽配厂AI读图10分钟报价，切入定制卫浴毛利率称升到30%以上](https://trygeoaudit.com/ai-case/case-135.html): 小店；报道口径（新华财经2026-12-27，企业/平台口径未审计）：产品毛利率由约5%升至30%-40%；过去找厂比价半月到一月、工厂报价2-3小时；工具 海智智造 / AI读三维图纸报价；来源 https://finance.sina.com.cn/jjxw/2026-12-27/doc-inkfqpxc5747553.shtml
+- [16岁高二学生组AI团队做像素游戏，游玩与播放双破450万](https://trygeoaudit.com/ai-case/case-136.html): 赚钱；报道口径（媒体报道2026-12-14）：10小时出初版、约60小时打磨；累计游玩与系列播放双双破450万，涨粉超50万；创作收益覆盖每月3000多元模型/API开销（报道口径，非利润）；工具 Claude主程 / ChatGPT生图 / B站Toy；来源 https://finance.sina.com.cn/tech/roll/2026-12-14/doc-inkeawzz1741050.shtml
+- [库车一个村AI守棚圈，守棚用工从最多180多人降到10余人](https://trygeoaudit.com/ai-case/case-137.html): 小店；报道口径（地方日报2026-12-30）：产蛋率86%以上、日产蛋3万多枚；全村守棚仅10余人，过去用工最多180多人（村支书口径）；工具 AI棚圈监测 / 电子报告；来源 https://k.sina.com.cn/article_2881676250_abc2e3da02002mn6o.html
+- [深圳36年菜市场鱼档AI想出三文鱼蛋糕，日销1到2个变8到10个](https://trygeoaudit.com/ai-case/case-138.html): 小店；报道口径（广告门转述2026-12-15，腾讯项目宣传背景）：三文鱼蛋糕日销从1-2个增至8-10个左右；工具 WorkBuddy / Miora / 先看图再制作；来源 https://www.codc.com.cn/news.php?itemId=5299
 <!-- AI-CASE-LIST-END -->
