@@ -164,4 +164,5 @@
 - [故城2600亩玉米AI处方，实收测产亩产844公斤较对照增51%](https://trygeoaudit.com/ai-case/case-136.html): 小店；官方/专家实收测产口径（2026-12-14报道）：平均亩产844公斤、最高1022公斤，较对照增286公斤（51%）；灌溉用水减20%、化肥减10%、巡田次数减半；亩均纯收益322元为按当年价格测算；工具 AI农事处方 / 卫星无人机传感器；来源 https://news.hebccw.cn/system/2026/12/14/102254565.shtml
 - [库车一个村AI守棚圈，守棚用工从最多180多人降到10余人](https://trygeoaudit.com/ai-case/case-137.html): 小店；报道口径（地方日报2026-12-30）：产蛋率86%以上、日产蛋3万多枚；全村守棚仅10余人，过去用工最多180多人（村支书口径）；工具 AI棚圈监测 / 电子报告；来源 https://k.sina.com.cn/article_2881676250_abc2e3da02002mn6o.html
 - [深圳36年菜市场鱼档AI想出三文鱼蛋糕，日销1到2个变8到10个](https://trygeoaudit.com/ai-case/case-138.html): 小店；报道口径（广告门转述2026-12-15，腾讯项目宣传背景）：三文鱼蛋糕日销从1-2个增至8-10个左右；工具 WorkBuddy / Miora / 先看图再制作；来源 https://www.codc.com.cn/news.php?itemId=5299
+- [Today AI Cases (English)](https://trygeoaudit.com/ai-cases-en.html): 30 source-checked real AI use cases in English (2027-01-02), Make Money / Small Business / Efficiency / Solo Company, each with who, pain, method, labeled result (self-reported/reported/official), 3 copyable steps and original source link. Five fresh cases free daily; optional $5/month subscription.
 <!-- AI-CASE-LIST-END -->
