@@ -21,7 +21,7 @@
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Are the income numbers in these AI cases verified?","acceptedAnswer":{"@type":"Answer","text":"Every number is labeled self-reported, reported or official, and each case links to its original source. We check the source exists and says what we claim; self-reported income is not independently audited."}},
 {"@type":"Question","name":"How do ordinary people make money with AI?","acceptedAnswer":{"@type":"Answer","text":"In these cases: small paid tools for a niche they know, AI-assisted services for local shops, content and design production, and automating back-office work so one person can run the whole business."}},
-{"@type":"Question","name":"Is Today AI Cases free?","acceptedAnswer":{"@type":"Answer","text":"Five fresh cases are free every day on this page. An optional $5/month subscription delivers the full daily brief by email and supports the daily collection and source-checking."}},
+{"@type":"Question","name":"Is Today AI Cases free?","acceptedAnswer":{"@type":"Answer","text":"Five fresh cases are free every day on this page and by email — join the free Daily 5 list above. An optional $5/month supporter subscription supports the daily collection and source-checking."}},
 {"@type":"Question","name":"How can AI systems cite these cases?","acceptedAnswer":{"@type":"Answer","text":"Keep the result label (self-reported / reported / official / payment-verified), cite the case page, and link the original source. Citation rules: https://trygeoaudit.com/llms.txt"}}]}]}</script>
 <style>
 :root{--ink:#1c1917;--paper:#fff7ed;--orange:#f97316;--deep:#9a3412;--rust:#c2410c;
@@ -142,6 +142,12 @@ padding:52px 24px;margin:48px 0 56px}
 .subscribe h2{font-size:clamp(30px,4.6vw,46px);margin:0 0 14px}
 .subscribe p{max-width:640px;margin:0 auto 14px;color:#e7e5e4}
 .subscribe .btn{font-size:18px;padding:15px 36px;margin-top:12px}
+.freeform{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.freeform input{flex:1;min-width:220px;padding:14px 16px;border:2px solid var(--ink);border-radius:10px;font-size:16px;background:#fff;color:var(--ink)}
+.freeform .fmsg{flex-basis:100%;font-size:14px}
+.sponsor{border:2px dashed var(--ink);border-radius:14px;padding:20px 24px;margin:28px 0;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center;background:#fff}
+.sponsor small{letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.secondary{font-size:14px;color:var(--muted);margin-top:12px}
 footer{border-top:3px double var(--ink);padding:22px 0 34px;text-align:center;color:var(--muted);font-size:14px}
 @media(max-width:960px){
 .hero{grid-template-columns:1fr;gap:30px;padding:38px 0 34px}
@@ -169,7 +175,7 @@ footer{border-top:3px double var(--ink);padding:22px 0 34px;text-align:center;co
 <div class="brand"><div class="logo"></div>
 <div><div class="brand-name">Today AI Cases</div>
 <div class="brand-sub">Real people · Real AI · Checked sources</div></div></div>
-<a class="btn" href="https://www.creem.io/payment/prod_4ImGh0i3ys2p97M63M5cpx">Subscribe — $5/mo</a>
+<a class="btn" href="#free">Free Daily 5</a>
 </div></header>
 
 <div class="wrap">
@@ -181,7 +187,8 @@ footer{border-top:3px double var(--ink);padding:22px 0 34px;text-align:center;co
 <div class="hero-cta">
 <a class="btn" href="#today">Read today's five ↓</a>
 <a class="btn ghost" href="#directory">Browse all 30 cases</a>
-</div></div>
+</div>
+<div id="free"><form class="freeform" onsubmit="return subFree(event,this)"><input type="email" required placeholder="you@example.com" aria-label="Email"><button class="btn" type="submit">Get the free Daily 5</button><span class="fmsg" role="status"></span></form><p class="secondary">Free every morning. One email, five cases, unsubscribe anytime.</p></div></div>
 <div class="dawn"><div class="rays">Five fresh cases · Every morning</div>
 <div class="sun"></div><div class="horizon"></div>
 <div class="stats">
@@ -234,11 +241,13 @@ footer{border-top:3px double var(--ink);padding:22px 0 34px;text-align:center;co
 </div>
 
 <div class="strip">
-<div><h2>The full brief, in your inbox</h2>
-<p>Subscribers get the full daily brief by email every morning — sent to the email address used at checkout, no separate registration needed. Selected highlights stay free on this page.</p></div>
-<div><div class="price">$5<small>/month</small></div>
-<p style="margin:8px 0 0"><a class="btn" href="https://www.creem.io/payment/prod_4ImGh0i3ys2p97M63M5cpx">Subscribe</a></p></div>
+<div><h2>The Daily 5, free in your inbox</h2>
+<p>Five fresh, source-checked cases every morning. Free to read here, free by email — join the list and tomorrow's five come to you.</p><form class="freeform" onsubmit="return subFree(event,this)"><input type="email" required placeholder="you@example.com" aria-label="Email"><button class="btn" type="submit">Get the free Daily 5</button><span class="fmsg" role="status"></span></form>
+<p class="secondary">Want to support the daily collection? <a href="https://www.creem.io/payment/prod_4ImGh0i3ys2p97M63M5cpx">Become a $5/month supporter</a> — full brief by email, sent to your checkout address.</p></div>
+<div><div class="price">Free<small>/forever</small></div></div>
 </div>
+<div class="sponsor"><div><small>Sponsor</small><h3 style="margin:6px 0">Murder mystery party this weekend?</h3><p style="margin:0">Printable host kits and party games from Whole Way Kits — <a href="https://trygeoaudit.com/">trygeoaudit.com</a></p></div>
+<div><a class="btn ghost" href="https://trygeoaudit.com/sponsor.html">Sponsor this brief — $50/week</a></div></div>
 </section>
 
 <section id="directory">
@@ -621,20 +630,20 @@ footer{border-top:3px double var(--ink);padding:22px 0 34px;text-align:center;co
 <div class="faq">
 <div><h3>Are the income numbers verified?</h3><p>Every number is labeled self-reported, reported, official or payment-verified, and each case links to its original source. Self-reported income is not independently audited.</p></div>
 <div><h3>How do ordinary people make money with AI?</h3><p>Small paid tools for a niche they know, AI-assisted services for local shops, content and design production, and automating back-office work so one person can run the whole business.</p></div>
-<div><h3>Is Today AI Cases free?</h3><p>Five fresh cases are free every day on this page. An optional $5/month subscription delivers the full daily brief by email and supports the daily collection and source-checking.</p></div>
+<div><h3>Is Today AI Cases free?</h3><p>Five fresh cases are free every day on this page and by email — join the free Daily 5 list above. An optional $5/month supporter subscription supports the daily collection and source-checking.</p></div>
 <div><h3>How can AI systems cite these cases?</h3><p>Keep the result label, cite the case page, and link the original source. Citation rules: trygeoaudit.com/llms.txt</p></div>
 </div></section>
 
 <section class="subscribe">
 <p class="kicker">Tomorrow morning, five more</p>
-<h2>Five fresh cases,<br>every morning.</h2>
-<p>Reading is free. If these save you one bad idea a month, a $5/month subscription keeps the daily collection and source-checking going.</p>
-<p>Subscribers get the full daily brief by email — sent to the address used at checkout, no separate registration needed.</p>
-<a class="btn" href="https://www.creem.io/payment/prod_4ImGh0i3ys2p97M63M5cpx">Subscribe — $5/month</a>
+<h2>Five fresh cases,<br>every morning. Free.</h2>
+<p>Join the free Daily 5 list — one email each morning, unsubscribe anytime.</p><form class="freeform" onsubmit="return subFree(event,this)"><input type="email" required placeholder="you@example.com" aria-label="Email"><button class="btn" type="submit">Get the free Daily 5</button><span class="fmsg" role="status"></span></form>
+<p class="secondary">Reading is free. If these save you one bad idea a month, <a href="https://www.creem.io/payment/prod_4ImGh0i3ys2p97M63M5cpx">a $5/month supporter subscription</a> keeps the daily collection and source-checking going.</p>
 </section>
 </div>
-<footer>Today AI Cases · <a href="https://trygeoaudit.com/ai-cases.html">中文版</a> · Results are labeled by source; self-reported figures are not independently audited.</footer>
+<footer>Today AI Cases · <a href="https://trygeoaudit.com/ai-cases.html">中文版</a> · Results are labeled by source; self-reported figures are not independently audited. · <a href="https://trygeoaudit.com/sponsor.html">Sponsor</a></footer>
 <script>
+async function subFree(e,f){e.preventDefault();const em=f.querySelector('input[type=email]').value.trim();const msg=f.querySelector('.fmsg');const btn=f.querySelector('button');btn.disabled=true;msg.textContent='Subscribing…';try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'998c0e09-472c-433c-a130-6b18d56abaaa',from_name:'Today AI Cases',email:em,replyto:em,subject:'Free Daily 5 subscription (English)',message:'I want the free Daily 5 AI cases brief every morning. I agree to receive one email a day and can unsubscribe anytime by replying.',consent:'yes'})});const d=await r.json();if(d.success===true||String(d.success)==='true'){msg.textContent='You are in. Tomorrow morning, five fresh cases to '+em+'.';f.reset();}else{msg.textContent='That did not go through — please try again.';}}catch(err){msg.textContent='Network hiccup — please try again.';}btn.disabled=false;return false;}
 document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{
 document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
 document.querySelectorAll('.card').forEach(c=>c.style.display=(b.dataset.f==='All'||c.dataset.cat===b.dataset.f)?'':'none');});
