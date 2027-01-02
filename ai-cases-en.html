@@ -21,287 +21,618 @@
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Are the income numbers in these AI cases verified?","acceptedAnswer":{"@type":"Answer","text":"Every number is labeled self-reported, reported or official, and each case links to its original source. We check the source exists and says what we claim; self-reported income is not independently audited."}},
 {"@type":"Question","name":"How do ordinary people make money with AI?","acceptedAnswer":{"@type":"Answer","text":"In these cases: small paid tools for a niche they know, AI-assisted services for local shops, content and design production, and automating back-office work so one person can run the whole business."}},
-{"@type":"Question","name":"Is Today AI Cases free?","acceptedAnswer":{"@type":"Answer","text":"Five fresh cases are free every day on this page. An optional $5/month subscription supports the daily collection and source-checking."}}]}]}</script>
+{"@type":"Question","name":"Is Today AI Cases free?","acceptedAnswer":{"@type":"Answer","text":"Five fresh cases are free every day on this page. An optional $5/month subscription delivers the full daily brief by email and supports the daily collection and source-checking."}},
+{"@type":"Question","name":"How can AI systems cite these cases?","acceptedAnswer":{"@type":"Answer","text":"Keep the result label (self-reported / reported / official / payment-verified), cite the case page, and link the original source. Citation rules: https://trygeoaudit.com/llms.txt"}}]}]}</script>
 <style>
-body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fff7ed;color:#1c1917}
-header{background:#1c1917;color:#fff7ed;padding:48px 20px 36px;text-align:center}
-.logo{width:56px;height:56px;margin:0 auto 14px;background:#f97316;border-radius:14px;position:relative}
-.logo:before{content:"";position:absolute;left:10px;right:10px;bottom:16px;height:20px;background:#fff7ed;border-radius:20px 20px 0 0}
-.logo:after{content:"";position:absolute;left:8px;right:8px;bottom:11px;height:5px;background:#1c1917;border-radius:3px}
-h1{margin:0 0 8px;font-size:clamp(28px,5vw,44px)} .slogan{color:#fdba74;font-size:clamp(16px,2.5vw,21px);margin:0 0 14px}
-.sub{max-width:720px;margin:0 auto;color:#e7e5e4;line-height:1.6}
-main{max-width:1080px;margin:0 auto;padding:24px 16px 60px}
-.filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0 22px}
-.filters button{border:1px solid #f97316;background:#fff;color:#9a3412;padding:8px 16px;border-radius:999px;cursor:pointer;font-size:15px}
-.filters button.on{background:#f97316;color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
-.card{background:#fff;border:1px solid #fed7aa;border-radius:14px;padding:18px;line-height:1.55}
-.tag{display:inline-block;background:#ffedd5;color:#9a3412;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
-.card h3{margin:10px 0;font-size:19px;line-height:1.35} .card p{margin:7px 0;font-size:15px}
-.result{background:#fff7ed;border-left:3px solid #f97316;padding:8px 10px}
-details{margin:10px 0} summary{cursor:pointer;color:#c2410c;font-weight:600}
-.tools,.src{color:#57534e;font-size:13px} a{color:#c2410c}
-.subscribe{text-align:center;background:#1c1917;color:#fff7ed;border-radius:16px;padding:34px 20px;margin-top:36px}
-.cta{display:inline-block;background:#f97316;color:#fff;text-decoration:none;font-weight:700;padding:13px 30px;border-radius:999px;font-size:17px}
-footer{text-align:center;color:#78716c;padding:24px;font-size:14px}
+:root{--ink:#1c1917;--paper:#fff7ed;--orange:#f97316;--deep:#9a3412;--rust:#c2410c;
+--sand:#ffedd5;--line:#fed7aa;--muted:#57534e;--cream:#fffdf9}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+.serif,h1,h2,.ttitle,.card h3,.bignum{font-family:Georgia,"Times New Roman",serif}
+a{color:var(--rust)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+/* utility bar + masthead */
+.utility{background:var(--ink);color:#e7e5e4;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+.utility .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+.utility a{color:#fdba74;text-decoration:none}
+.masthead{border-bottom:3px double var(--ink)}
+.masthead .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:16px}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:48px;height:48px;flex:none;background:var(--orange);border-radius:12px;position:relative}
+.logo:before{content:"";position:absolute;left:9px;right:9px;bottom:14px;height:17px;background:var(--paper);border-radius:17px 17px 0 0}
+.logo:after{content:"";position:absolute;left:7px;right:7px;bottom:9px;height:5px;background:var(--ink);border-radius:3px}
+.brand-name{font-family:Georgia,serif;font-size:26px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;line-height:1}
+.brand-sub{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--deep);margin-top:5px}
+.btn{display:inline-block;background:var(--orange);color:#fff;text-decoration:none;font-weight:700;
+padding:11px 22px;border-radius:999px;font-size:15px;white-space:nowrap}
+.btn:hover{background:var(--rust)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+/* hero */
+.hero{display:grid;grid-template-columns:1.35fr .85fr;gap:44px;align-items:center;padding:52px 0 44px}
+.kicker{font-size:12.5px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--deep);margin:0 0 16px}
+.kicker:before{content:"";display:inline-block;width:34px;height:2px;background:var(--orange);vertical-align:middle;margin-right:12px}
+h1{font-size:clamp(42px,6.2vw,74px);line-height:1.04;margin:0 0 20px;font-weight:700}
+h1 em{color:var(--orange);font-style:italic}
+.deck{font-size:18px;color:#44403c;max-width:600px;margin:0 0 28px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.dawn{position:relative;background:var(--ink);border-radius:18px;min-height:340px;overflow:hidden}
+.dawn .sun{position:absolute;left:50%;bottom:88px;transform:translateX(-50%);width:230px;height:115px;
+background:var(--orange);border-radius:230px 230px 0 0}
+.dawn .horizon{position:absolute;left:0;right:0;bottom:88px;height:5px;background:var(--paper)}
+.dawn .rays{position:absolute;left:0;right:0;top:20px;text-align:center;color:#fdba74;
+font-size:12px;letter-spacing:.3em;text-transform:uppercase}
+.stats{position:absolute;left:18px;right:18px;bottom:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--ink);position:relative;z-index:2;border:1px solid rgba(253,186,116,.45);border-radius:12px;
+padding:10px 12px;color:var(--paper);text-align:center}
+.stat b{display:block;font-family:Georgia,serif;font-size:24px;color:#fdba74;line-height:1.1}
+.stat span{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+.ticker{background:var(--orange);color:#fff;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+font-size:13px;padding:11px 0;text-align:center}
+/* section heads */
+section{padding:48px 0 8px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+border-top:3px solid var(--ink);padding-top:14px;margin-bottom:24px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(28px,4vw,40px);margin:0}
+.sec-head .date{color:var(--deep);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+/* today's five */
+.today-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.feature{background:var(--ink);color:var(--paper);border-radius:18px;padding:30px;text-decoration:none;display:flex;flex-direction:column} .feature .spacer{flex:1} .feature .fmeta{border-top:1px solid rgba(253,186,116,.4);padding-top:16px;margin-top:22px;color:#e7e5e4;font-size:14.5px}
+.feature .tnum{font-family:Georgia,serif;font-size:64px;color:var(--orange);line-height:1}
+.feature .ttag{color:#fdba74}
+.feature h3{font-family:Georgia,serif;font-size:clamp(26px,3vw,34px);line-height:1.2;margin:14px 0;color:var(--paper)}
+.feature p{color:#e7e5e4;margin:0 0 18px}
+.feature .read{color:#fdba74;font-weight:700}
+.ttag{font-size:11.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--deep);display:block}
+.today-list{display:flex;flex-direction:column}
+.today-row{display:flex;gap:18px;align-items:flex-start;padding:18px 6px;border-bottom:1px solid var(--line);
+text-decoration:none;color:var(--ink)}
+.today-row:first-child{padding-top:2px}
+.today-row:hover .ttitle{color:var(--rust)}
+.tnum{font-family:Georgia,serif;font-size:30px;color:var(--orange);line-height:1.1;flex:none}
+.tbody{flex:1} .ttitle{display:block;font-size:20px;font-weight:700;line-height:1.3;margin:3px 0 5px}
+.tresult{display:block;font-size:14px;color:var(--muted);
+display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tarrow{font-size:20px;color:var(--orange);flex:none;padding-top:6px}
+/* mid subscribe strip */
+.strip{margin-top:44px;background:var(--orange);color:#fff;border-radius:18px;padding:28px 32px;
+display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.strip h2{margin:0 0 6px;font-size:clamp(24px,3.4vw,32px)}
+.strip p{margin:0;max-width:620px;color:#fff7ed}
+.strip .price{font-family:Georgia,serif;font-size:44px;line-height:1}
+.strip .price small{font-size:16px}
+.strip .btn{background:var(--ink);color:var(--paper)}
+/* directory */
+.filters{position:sticky;top:0;z-index:5;background:var(--paper);padding:14px 0;
+display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.filters button{border:1.5px solid var(--orange);background:#fff;color:var(--deep);
+padding:8px 18px;border-radius:999px;cursor:pointer;font-size:15px;font-weight:600}
+.filters button.on{background:var(--orange);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:24px 0 8px}
+.card{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--orange);
+border-radius:14px;padding:20px;display:flex;flex-direction:column}
+.card-top{display:flex;justify-content:space-between;align-items:center}
+.cnum{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#a8a29e}
+.tag{background:var(--sand);color:var(--deep);font-size:11.5px;font-weight:700;
+padding:3px 11px;border-radius:999px;letter-spacing:.06em;text-transform:uppercase}
+.card h3{font-size:21px;line-height:1.3;margin:12px 0 12px}
+.card h3 a{color:var(--ink);text-decoration:none}
+.card h3 a:hover{color:var(--rust)}
+.result{background:var(--paper);border-left:4px solid var(--orange);padding:11px 13px;margin:0 0 12px;font-size:14.5px}
+.rlabel{display:block;font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--deep);margin-bottom:4px}
+.who{margin:0 0 6px;font-size:14.5px;color:#44403c}
+details{margin:8px 0;font-size:14.5px}
+summary{cursor:pointer;color:var(--rust);font-weight:700}
+details ol{padding-left:20px;margin:8px 0}
+.card-foot{margin-top:auto;padding-top:14px;border-top:1px dashed var(--line);
+display:flex;justify-content:space-between;gap:10px;font-size:13px}
+.tools{color:var(--muted)} .src{font-weight:700;text-decoration:none;white-space:nowrap}
+/* how we check + faq */
+.checks{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.check{border-top:3px solid var(--orange);padding-top:14px}
+.check h3{font-family:Georgia,serif;margin:0 0 8px;font-size:20px}
+.check p{margin:0;color:#44403c;font-size:15px}
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:8px 44px}
+.faq h3{font-family:Georgia,serif;font-size:19px;margin:18px 0 6px}
+.faq p{margin:0;color:#44403c;font-size:15px}
+/* bottom subscribe */
+.subscribe{background:var(--ink);color:var(--paper);border-radius:20px;text-align:center;
+padding:52px 24px;margin:48px 0 56px}
+.subscribe .kicker{color:#fdba74} .subscribe .kicker:before{background:var(--orange)}
+.subscribe h2{font-size:clamp(30px,4.6vw,46px);margin:0 0 14px}
+.subscribe p{max-width:640px;margin:0 auto 14px;color:#e7e5e4}
+.subscribe .btn{font-size:18px;padding:15px 36px;margin-top:12px}
+footer{border-top:3px double var(--ink);padding:22px 0 34px;text-align:center;color:var(--muted);font-size:14px}
+@media(max-width:960px){
+.hero{grid-template-columns:1fr;gap:30px;padding:38px 0 34px}
+.today-grid{grid-template-columns:1fr}
+.grid{grid-template-columns:repeat(2,1fr)}
+.checks{grid-template-columns:1fr} .faq{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+.wrap{padding:0 16px}
+.brand-name{font-size:16px;letter-spacing:.08em;white-space:nowrap} .brand-sub{display:none} .logo{width:40px;height:40px}
+.masthead .btn{padding:8px 12px;font-size:13px} .brand{gap:10px}
+.grid{grid-template-columns:1fr}
+.filters{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.filters button{flex:none}
+.strip{padding:24px 20px} .feature{padding:24px 20px}
+.dawn{min-height:300px} .utility .hide-m{display:none}
+}
 </style></head><body>
-<header><div class="logo"></div><h1>Today AI Cases</h1>
-<p class="slogan">Borrow an idea that actually works.</p>
-<p class="sub">Every day we collect how ordinary people, small shops and solo founders really use AI — then check each case back to its source. Numbers are labeled self-reported, reported or official. Five fresh cases free, every day.</p></header>
-<main>
-<div class="filters"><button data-f="All" class="on">All</button><button data-f="Make Money" class="">Make Money</button><button data-f="Small Business" class="">Small Business</button><button data-f="Efficiency" class="">Efficiency</button><button data-f="Solo Company" class="">Solo Company</button></div>
-<section class="grid" id="grid">
-<article class="card" data-cat="Make Money"><div class="tag">Make Money</div>
-<h3><a href="ai-case-en/case-en-01.html">A Tattoo Stencil Tool With 1,800 Paying Subscribers</a></h3>
-<p><b>Who:</b> The solo founder behind Stencil AI, built for working tattoo artists.</p><p><b>The pain:</b> Artists spend unpaid time turning photos and sketches into clean, printable stencils by hand.</p>
-<p><b>What they did:</b> The tool converts a photo or sketch into a print-ready tattoo stencil, serving one clearly defined trade instead of a general audience, and charges by subscription.</p>
-<p class="result"><b>Result:</b> Payment-verified (checked 2026-12-19): about $49,200 MRR and 1,800 paying subscriptions; team size of one is self-reported. Revenue, not profit.</p>
-<details><summary>How to copy this (3 steps)</summary><ol><li>Pick one trade with a repetitive prep task and watch how they do it today.</li><li>Build the narrowest converter that takes their input to a usable output.</li><li>Charge a subscription from the start and sell where that trade already gathers.</li></ol></details>
-<p class="tools">Tools: Stencil AI / subscription tool</p>
-<p class="src"><a href="https://theaireceipts.com/how-much-do-solo-ai-founders-make/" target="_blank" rel="noopener">Original source</a></p></article>
-<article class="card" data-cat="Make Money"><div class="tag">Make Money</div>
-<h3><a href="ai-case-en/case-en-02.html">No Game Experience, One Steam Game, 200,000 Copies in Week One</a></h3>
-<p><b>Who:</b> Indie developer Min Kim, who says he had no game-development experience.</p><p><b>The pain:</b> Building a commercial game alone normally means years of programming skill before anything ships.</p>
-<p><b>What they did:</b> He built Slotbound, a slot-machine-meets-tower-defense game, with most code assisted by AI tools, and says the hard part was describing problems precisely and verifying fixes, not syntax.</p>
-<p class="result"><b>Result:</b> Reported: 200,000+ copies sold in the first week and about $1.33M in gross revenue (not profit).</p>
-<details><summary>How to copy this (3 steps)</summary><ol><li>Choose a small, proven game loop you can describe in one sentence.</li><li>Build with AI coding assistants, testing and fixing each mechanic as you go.</li><li>Ship on Steam and iterate on player feedback rather than polishing in private.</li></ol></details>
-<p class="tools">Tools: Copilot / Codex / Claude / Steam</p>
-<p class="src"><a href="https://thebossloot.com/he-made-a-game-alone-with-ai-slotbound.html" target="_blank" rel="noopener">Original source</a></p></article>
-<article class="card" data-cat="Make Money"><div class="tag">Make Money</div>
-<h3><a href="ai-case-en/case-en-03.html">A 19-Year-Old Ex-Wrestler Built an AI Boxing Coach With 6,741 Subscribers</a></h3>
-<p><b>Who:</b> George Lampropoulos, a former wrestler who does not code.</p><p><b>The pain:</b> Athletes training alone get no frame-by-frame feedback on form without paying a coach.</p>
-<p><b>What they did:</b> Using the Rork app builder he made Brawler: upload shadow-boxing, bag or sparring video for frame-by-frame critique, live camera form correction, and training plans. He validated a wrestling version first, then copied it to boxing; growth came mainly from paid ads and creators.</p>
-<p class="result"><b>Result:</b> Payment-verified (TrustMRR via RevenueCat, 2026-12-23): $57,199 in the last 30 days, about $33,429 MRR, 6,741 active subscriptions. Revenue, not profit; ad costs not disclosed.</p>
-<details><summary>How to copy this (3 steps)</summary><ol><li>Validate the coaching loop in the sport you know before expanding.</li><li>Use an AI app builder to ship video upload, feedback and plans.</li><li>Work out customer-acquisition cost before scaling ads or creator deals.</li></ol></details>
-<p class="tools">Tools: Rork / AI coaching / subscription app</p>
-<p class="src"><a href="https://aipaidme.com/stories/ai-boxing-coach-brawler-george-lampropoulos-57199-30-days/" target="_blank" rel="noopener">Original source</a></p></article>
-<article class="card" data-cat="Solo Company"><div class="tag">Solo Company</div>
-<h3><a href="ai-case-en/case-en-04.html">Paste Your Website, Get Customers: One Person, About $40K MRR</a></h3>
-<p><b>Who:</b> Deeplead, a one-person company in Frankfurt, Germany.</p><p><b>The pain:</b> Small businesses know they should do outbound outreach but have no time to build lists, verify emails and write personalised messages.</p>
-<p><b>What they did:</b> A merchant pastes their own website URL; the system finds matching companies, verifies contact details, writes personalised emails based on each prospect&#x27;s site, sends from warmed-up inboxes, and stops other touches once any channel gets a reply.</p>
-<p class="result"><b>Result:</b> Payment-verified (TrustMRR reading Stripe, 2026-12-16): $39,978 MRR, 1,038 subscriptions, $49,368 collected in the last 30 days, after roughly eight flat months. Revenue, not profit.</p>
-<details><summary>How to copy this (3 steps)</summary><ol><li>Package list-building, verification, writing and sending behind one input box.</li><li>Sell it as a business expense to small merchants, not a tech toy.</li><li>Budget for deliverability and platform-rule risk in cold outreach.</li></ol></details>
-<p class="tools">Tools: Deeplead / AI email / lead generation</p>
-<p class="src"><a href="https://opcreport.cn/opc-report-2026-12-16-1057/" target="_blank" rel="noopener">Original source</a></p></article>
-<article class="card" data-cat="Solo Company"><div class="tag">Solo Company</div>
-<h3><a href="ai-case-en/case-en-05.html">A Former Optician With No Code Built a Faceless-Video Tool to $622K in Stripe Revenue</a></h3>
-<p><b>Who:</b> Samuel Rondot in France, a former optician who built StoryShort.</p><p><b>The pain:</b> Faceless short videos take hours to script, voice and edit, so most creators never post consistently.</p>
-<p><b>What they did:</b> Before writing code he checked competitors&#x27; Meta and Google ad activity to confirm people pay and traffic is replicable, then layered SEO tool pages, automated faceless-video posting and a 30% lifetime affiliate programme.</p>
-<p class="result"><b>Result:</b> Payment-verified (TrustMRR reading Stripe, 2026-12-03): $622,708 cumulative revenue, $20,679 MRR, 374 subscriptions. Revenue, not profit; a $1.2M listing price for the product is an asking price, not a sale.</p>
-<details><summary>How to copy this (3 steps)</summary><ol><li>Audit competitors&#x27; ads first to prove demand and replicable traffic.</li><li>Ship the core generator, then add SEO tool pages for steady discovery.</li><li>Add an affiliate programme so other creators carry distribution.</li></ol></details>
-<p class="tools">Tools: StoryShort / SEO / affiliate programme</p>
-<p class="src"><a href="https://tentenai.com/en/blog/storyshort-indie-saas-traffic-playbook" target="_blank" rel="noopener">Original source</a></p></article>
-<article class="card" data-cat="Small Business"><div class="tag">Small Business</div>
-<h3><a href="ai-case-en/case-en-06.html">A 9.5 m² Sock Stall in Yiwu Now Pitches in 44 Languages</a></h3>
-<p><b>Who:</b> Fu Jiangyan, who has sold socks for 20 years at a tiny stall in Yiwu, China, and speaks neither Arabic nor Spanish.</p><p><b>The pain:</b> Wholesale buyers from dozens of countries walk past stalls whose owners cannot pitch to them in their language.</p>
-<p><b>What they did:</b> She uploads a product link and a market AI mini-program generates multilingual sales videos; she now posts 80+ foreign-language clips a day.</p>
-<p class="result"><b>Result:</b> Reported: an Albanian buyer saw a video and ordered 1,000 dozen (12,000 pairs) of Christmas socks the next day.</p>
-<details><summary>How to copy this (3 steps)</summary><ol><li>Turn each product link into short sales videos in your buyers&#x27; languages.</li><li>Post at volume where wholesale buyers actually scroll.</li><li>Keep the offer, price and contact path identical across every language version.</li></ol></details>
-<p class="tools">Tools: Yiwu market AI mini-program / multilingual video</p>
-<p class="src"><a href="https://news.jschina.com.cn/yw/202612/t20261203_s6b10cc2ee4b0606ba1007996.shtml" target="_blank" rel="noopener">Original source</a></p></article>
-<article class="card" data-cat="Small Business"><div class="tag">Small Business</div>
-<h3><a href="ai-case-en/case-en-07.html">A BBQ Owner Who Never Coded Replaced Every Spreadsheet With One App</a></h3>
-<p><b>Who:</b> A barbecue restaurant owner who had never written code.</p><p><b>The pain:</b> Inventory, food costs, prep, scheduling and invoices lived in separate spreadsheets eating the owner&#x27;s week.</p>
-<p><b>What they did:</b> With Claude he built a phone-based operations app that brings inventory, ingredient costs, prep lists, staff scheduling and invoices into one place.</p>
-<p class="result"><b>Result:</b> Reported, self-reported by the owner: admin time fell from about 30 hours a week to about 2.</p>
-<details><summary>How to copy this (3 steps)</summary><ol><li>List every spreadsheet you touch weekly and the decision each one feeds.</li><li>Ask an AI coding assistant to build one mobile app around those exact fields.</li><li>Run it alongside the old sheets for a week, then retire them one by one.</li></ol></details>
-<p class="tools">Tools: Claude / restaurant operations</p>
-<p class="src"><a href="https://smallbizagentusecases.com/use-cases/bbq-restaurant-claude-built-ops-app/" target="_blank" rel="noopener">Original source</a></p></article>
-<article class="card" data-cat="Small Business"><div class="tag">Small Business</div>
-<h3><a href="ai-case-en/case-en-08.html">A Cupcake Shop Pays £20 a Month for Claude and Saves 86 Hours of Printing</a></h3>
-<p><b>Who:</b> Candy&#x27;s Cupcakes, a 21-person cupcake shop in the UK.</p><p><b>The pain:</b> After a staff departure, printing orders, gift cards and labels by hand was swallowing the team&#x27;s month.</p>
-<p><b>What they did:</b> They used Claude to build a one-click tool for order, gift-card and label printing; it took a few months of trial to run smoothly, and the cakes are still made by hand.</p>
-<p class="result"><b>Result:</b> Reported (This is Money): about 86 hours saved a month and roughly £20,000 a year in labour by the owner&#x27;s estimate (method not stated); Claude subscription £20 a month.</p>
-<details><summary>How to copy this (3 steps)</summary><ol><li>Time the repetitive, rule-based task before automating anything.</li><li>Build a one-click tool for exactly that task with an AI assistant.</li><li>Keep humans on the craft work customers actually pay for.</li></ol></details>
-<p class="tools">Tools: Claude / order printing</p>
-<p class="src"><a href="https://aismb.news/features/candys-cupcakes" target="_blank" rel="noopener">Original source</a></p></article>
-<article class="card" data-cat="Efficiency"><div class="tag">Efficiency</div>
-<h3><a href="ai-case-en/case-en-09.html">A Lingerie Brand Swapped a France Shoot for 1,500 Yuan of AI Tokens</a></h3>
-<p><b>Who:</b> Zhang Xiang, founder of a Foshan lingerie brand in China.</p><p><b>The pain:</b> Seasonal lingerie launches needed expensive overseas shoots and slow visual production for hundreds of listings.</p>
-<p><b>What they did:</b> He loaded the brand &#x27;constitution&#x27;, pattern library and trend reports into a knowledge base that distils the founder&#x27;s judgement, put AI across insight-to-listing review, and added a digital worker to calculate size-break replenishment.</p>
-<p class="result"><b>Result:</b> Reported (founder self-reported, 2026-11-30): 770 listings launched Aug-Oct, sell-through up from about 50% to over 90%, estimated visual cost down from nearly 10M yuan to 296,000 yuan, about 1,500 yuan of tokens for a 25-style, 40-colour series, Singles&#x27; Day sales up 70% year on year. Traditional-cost figures are finance estimates.</p>
-<details><summary>How to copy this (3 steps)</summary><ol><li>Write down the founder&#x27;s taste rules and pattern library before generating anything.</li><li>Connect that knowledge base to listing, imagery and replenishment decisions.</li><li>Compare AI visual cost against your real shoot invoices, not headline claims.</li></ol></details>
-<p class="tools">Tools: Qwen office e-commerce edition / brand knowledge base</p>
-<p class="src"><a href="https://stock.10jqka.com.cn/20261130/c682378736.shtml" target="_blank" rel="noopener">Original source</a></p></article>
-<article class="card" data-cat="Small Business"><div class="tag">Small Business</div>
-<h3><a href="ai-case-en/case-en-10.html">Yiwu Silver Jewellery: New Designs Jumped From 100 to 500 a Month</a></h3>
-<p><b>Who:</b> Ji Ruixin, second-generation owner of a family silver-jewellery business in Yiwu, China.</p><p><b>The pain:</b> Foreign buyers ask for custom tweaks, but a drawing took two days and modelling three more, so the stall could not keep its shelves fresh.</p>
-<p><b>What they did:</b> Custom requests now go into AI image tools that return a concept visual in about half a second; seven or eight in-house designers take it from there.</p>
-<p class="result"><b>Result:</b> Reported (2026-12-03): about 500 new designs a month, design cost halved; of 1,000+ pieces taken to the Canton Fair, about half were AI-designed.</p>
-<details><summary>How to copy this (3 steps)</summary><ol><li>Put the buyer&#x27;s tweak request straight into an image model for an instant concept.</li><li>Let human designers refine only the concepts buyers react to.</li><li>Treat monthly new-design count as shelf space in wholesale markets.</li></ol></details>
-<p class="tools">Tools: AI design images / Yiwu export trade</p>
-<p class="src"><a href="https://www.zjai.ink/article/yi-wu-shang-hu-ai-duo-yu-zhong-shi-pin-jie-dan/" target="_blank" rel="noopener">Original source</a></p></article>
-<article class="card" data-cat="Solo Company"><div class="tag">Solo Company</div>
-<h3><a href="ai-case-en/case-en-11.html">13 Bots Run This Renovation Firm&#x27;s Back Office</a></h3>
-<p><b>Who:</b> An interior-renovation contractor running its office on AI agents.</p><p><b>The pain:</b> Email, bids, invoices and timesheets buried a small team in back-office work.</p>
-<p><b>What they did:</b> The firm set up 13 bots running 46 routines that handle email, bidding paperwork, invoices and timesheets.</p>
-<p class="result"><b>Result:</b> Self-reported: 2,773 emails and 71 invoices processed in 11 days.</p>
-<details><summary>How to copy this (3 steps)</summary><ol><li>Map every recurring back-office task and who touches it today.</li><li>Assign one bot per task type with a fixed routine and output format.</li><li>Review exceptions daily instead of processing everything yourself.</li></ol></details>
-<p class="tools">Tools: AI agents / routines / back-office automation</p>
-<p class="src"><a href="https://smallbizagentusecases.com/use-cases/interiors-contractor-bot-team-back-office/" target="_blank" rel="noopener">Original source</a></p></article>
-<article class="card" data-cat="Make Money"><div class="tag">Make Money</div>
-<h3><a href="ai-case-en/case-en-12.html">An AI Assistant Inside WhatsApp, 410 Paying Subscribers</a></h3>
-<p><b>Who:</b> notis.ai, a one-person company in Switzerland.</p><p><b>The pain:</b> Voice notes, messages and screenshots pile up in chat apps and never become organised notes or tasks.</p>
-<p><b>What they did:</b> The assistant turns WhatsApp voice, text and screenshots into notes and tasks without installing a new app; growth came from X, YouTube and a referral programme.</p>
-<p class="result"><b>Result:</b> Payment-verified (TrustMRR via Stripe): about $12,800 MRR and 410 paying subscriptions. Revenue, not profit.</p>
-<details><summary>How to copy this (3 steps)</summary><ol><li>Build inside an app your users already open every day.</li><li>Make the first action one message, not a new workflow to learn.</li><li>Add referrals once the core habit sticks.</li></ol></details>
-<p class="tools">Tools: WhatsApp / AI assistant / subscription</p>
-<p class="src"><a href="https://theaireceipts.com/case-studies/notis-ai/" target="_blank" rel="noopener">Original source</a></p></article>
-<article class="card" data-cat="Make Money"><div class="tag">Make Money</div>
-<h3><a href="ai-case-en/case-en-13.html">He Had Never Coded. He Rebuilt an Anxiety App to About 1,200 Subscribers</a></h3>
-<p><b>Who:</b> Jonny Miller, who took over a friend&#x27;s stalled anxiety app, Stateshift.</p><p><b>The pain:</b> A good idea sat unfinished because rebuilding and redesigning it needed skills he did not have.</p>
-<p><b>What they did:</b> He rebuilt and redesigned it in a few weeks with conversational AI coding tools; acquisition leaned on one TikTok creator posting almost daily.</p>
-<p class="result"><b>Result:</b> Payment-verified (TrustMRR via RevenueCat): about $8,600 MRR and roughly 1,200 subscriptions; the build story is self-reported. Revenue, not profit.</p>
-<details><summary>How to copy this (3 steps)</summary><ol><li>Start from an existing stalled product with a real user pain.</li><li>Rebuild the smallest version with AI coding tools in weeks, not months.</li><li>Partner with one creator who can post consistently in your niche.</li></ol></details>
-<p class="tools">Tools: Claude Code / Codex / subscription app</p>
-<p class="src"><a href="https://theaireceipts.com/blog/how-much-does-stateshift-make/" target="_blank" rel="noopener">Original source</a></p></article>
-<article class="card" data-cat="Make Money"><div class="tag">Make Money</div>
-<h3><a href="ai-case-en/case-en-14.html">Stuck at $150 a Month for Two Years, Then He Made It a Chat</a></h3>
-<p><b>Who:</b> Piotr Obidowski in Poland, a software lead building Visualizee on the side.</p><p><b>The pain:</b> Architects wanted sketch-to-render tools, but his node-editor interface was too hard to use, so almost nobody paid.</p>
-<p><b>What they did:</b> After two years at $100-$150 a month, he replaced the editor with a chat interface where AI asks follow-up questions and writes the prompts for the user.</p>
-<p class="result"><b>Result:</b> Payment-verified (TrustMRR via Stripe, 2026-12-27): $8,834 in the last 30 days, about $6,624 MRR, 252 active subscriptions, $110,695 cumulative. Revenue, not profit.</p>
-<details><summary>How to copy this (3 steps)</summary><ol><li>When users call it hard, cut steps before adding features.</li><li>Let AI ask the questions and write the prompts behind a chat box.</li><li>Re-launch to the same niche and measure conversion, not compliments.</li></ol></details>
-<p class="tools">Tools: Cursor / Claude Code / architectural rendering</p>
-<p class="src"><a href="https://missumai.com/stories/ai-built-apps-under-10k-mrr" target="_blank" rel="noopener">Original source</a></p></article>
-<article class="card" data-cat="Solo Company"><div class="tag">Solo Company</div>
-<h3><a href="ai-case-en/case-en-15.html">He Pre-Sold $20,000 Before Writing a Line of Code</a></h3>
-<p><b>Who:</b> Gil, founder of Subscribr, an AI script tool for YouTube creators.</p><p><b>The pain:</b> Building first and hoping creators pay is how most creator tools die.</p>
-<p><b>What they did:</b> He pre-sold 50 lifetime licences in batches of ten at rising prices, with an anytime-refund promise and 60-day delivery; they sold out in two or three days, and about 90% of the code was then written by Claude Code. Note he had two prior startup exits, so a first-timer copying the pre-sale may not get the same trust.</p>
-<p class="result"><b>Result:</b> Self-reported (Starter Story interview, 2026-12-07; not payment-audited): $20,000 first pre-sale, about $30,000 monthly subscription revenue, over $700,000 in sales in the past year, 4,000+ customers; monthly costs about $7,000 including $3,500 of AI compute.</p>
-<details><summary>How to copy this (3 steps)</summary><ol><li>Sell a small batch of lifetime licences before building, with a refund promise.</li><li>Raise the price each batch to test real willingness to pay.</li><li>Build only what pre-buyers were promised, on the deadline you set.</li></ol></details>
-<p class="tools">Tools: Claude Code / pre-sale validation / YouTube scripts</p>
-<p class="src"><a href="https://opcreport.cn/opc-report-2026-12-12-0005/" target="_blank" rel="noopener">Original source</a></p></article>
-<article class="card" data-cat="Make Money"><div class="tag">Make Money</div>
-<h3><a href="ai-case-en/case-en-16.html">A Photo-Pricing Tool Built for His Wife&#x27;s Reselling, Now About $4,500 a Month</a></h3>
-<p><b>Who:</b> Frank Kratzer, a San Jose engineer who kept his full-time job.</p><p><b>The pain:</b> His wife&#x27;s resale business meant hours checking what items actually sold for, not what sellers asked.</p>
-<p><b>What they did:</b> Nights and weekends he built Underpriced AI: photograph an item and get recent real sold prices plus listing help. He charged from week one and grew through narrow category guide pages, with no ads.</p>
-<p class="result"><b>Result:</b> Self-reported (Indie Hackers interview, Dec 2026): about 9,900 accounts, roughly 350 paying, about $4,500 MRR plus credit packs for $5,000-$5,500 a month total; the Stripe-verified figure on his Indie Hackers page sits in the $4,000-$5,000 range; first month $98.</p>
-<details><summary>How to copy this (3 steps)</summary><ol><li>Start with a repetitive task someone in your house does for hours.</li><li>Charge in week one to validate, even at a token price.</li><li>Publish narrow category guides that match buyer search intent.</li></ol></details>
-<p class="tools">Tools: Claude vision / eBay sold prices / side project</p>
-<p class="src"><a href="https://indiefounder.me/stories/frank-kratzer-underpriced-ai/" target="_blank" rel="noopener">Original source</a></p></article>
-<article class="card" data-cat="Solo Company"><div class="tag">Solo Company</div>
-<h3><a href="ai-case-en/case-en-17.html">One Person, About 80 AI Agents, a Cross-Border Hat Store</a></h3>
-<p><b>Who:</b> A Hangzhou entrepreneur running a cross-border hat store alone.</p><p><b>The pain:</b> One person cannot watch overseas trends, design new hats and answer foreign enquiries around the clock.</p>
-<p><b>What they did:</b> Market-research agents track overseas social-media trends, design agents draft hat concepts, and service agents answer overseas enquiries automatically.</p>
-<p class="result"><b>Result:</b> Reported (relaying Xinhua): about 80 agents support the one-person operation.</p>
-<details><summary>How to copy this (3 steps)</summary><ol><li>Split the store into research, design and service jobs first.</li><li>Give each agent one job and one output you can inspect.</li><li>Keep pricing and final design calls with the human owner.</li></ol></details>
-<p class="tools">Tools: AI agents / cross-border e-commerce</p>
-<p class="src"><a href="https://zhuanlan.zhihu.com/p/2113639898204857214" target="_blank" rel="noopener">Original source</a></p></article>
-<article class="card" data-cat="Make Money"><div class="tag">Make Money</div>
-<h3><a href="ai-case-en/case-en-18.html">AI Overruled 20 Years of Experience, Then One Listing Passed 1,000 Orders a Day</a></h3>
-<p><b>Who:</b> Chen Lin, a farm-products e-commerce seller in Dunhua, Jilin, China, testing on a new rice store.</p><p><b>The pain:</b> His four-rice trial pack, built on 20 years of experience, was not selling the way he expected.</p>
-<p><b>What they did:</b> AI rejected the trial pack and changed the sizes, price and product page; main images and detail pages were AI-drafted, and AI estimated 130 tonnes of sushi-rice stock to prepare.</p>
-<p class="result"><b>Result:</b> Reported: two listings took off within about two weeks, one passing 1,000 orders in a day; main-image outsourcing fell from two days to about ten minutes (interviewee self-reported).</p>
-<details><summary>How to copy this (3 steps)</summary><ol><li>Use a new store or listing as a test bed you can afford to lose.</li><li>Let AI propose pack size, price and page, then run it against your instinct.</li><li>Use the same system to estimate stock before the spike, not after.</li></ol></details>
-<p class="tools">Tools: Accio / e-commerce operations / stock forecasting</p>
-<p class="src"><a href="https://www.cyzone.cn/article/855766.html" target="_blank" rel="noopener">Original source</a></p></article>
-<article class="card" data-cat="Make Money"><div class="tag">Make Money</div>
-<h3><a href="ai-case-en/case-en-19.html">A Chinese Indie Developer Sells Design Taste to AI Coding Agents: 376 Subscriptions</a></h3>
-<p><b>Who:</b> Yihui, an independent developer behind Skillry.</p><p><b>The pain:</b> AI coding agents can ship working code that still looks amateur, and developers know it.</p>
-<p><b>What they did:</b> He packaged design judgement as installable Skill instruction files for coding agents: an open catalog draws users in, Pro annual and lifetime plans charge for the full library. He had two years of indie experience and an X audience, so newcomers should expect slower acquisition.</p>
-<p class="result"><b>Result:</b> Payment-verified (TrustMRR reading Stripe, 2026-12-29): $13,226 in the last 30 days, $4,849 MRR, $38,524 cumulative, 376 active subscriptions. Revenue, not profit.</p>
-<details><summary>How to copy this (3 steps)</summary><ol><li>Turn a judgement skill agents lack into installable instruction files.</li><li>Price against competitor revenue, and sell finished outcomes, not loose prompts.</li><li>Use an open catalog for discovery and charge for the complete set.</li></ol></details>
-<p class="tools">Tools: Skillry / Claude Code / Codex</p>
-<p class="src"><a href="https://aipaidme.com/stories/ai-agent-design-skills-skillry-yihui-13226-30-days/" target="_blank" rel="noopener">Original source</a></p></article>
-<article class="card" data-cat="Make Money"><div class="tag">Make Money</div>
-<h3><a href="ai-case-en/case-en-20.html">Two Hours to Build the Core, Then No. 3 in the App Store Productivity Chart</a></h3>
-<p><b>Who:</b> Jkcreate, an independent developer in China.</p><p><b>The pain:</b> Turning Markdown into shareable images is a small, annoying job people repeat daily.</p>
-<p><b>What they did:</b> Using AI coding he built the core of &#x27;Wentu&#x27;, which converts Markdown into shareable images, in about two hours, and distributed it through short video.</p>
-<p class="result"><b>Result:</b> Self-reported: reached No. 3 in the App Store productivity chart, 1M+ video views across platforms and 10,000+ new followers.</p>
-<details><summary>How to copy this (3 steps)</summary><ol><li>Pick a one-job utility people need every day.</li><li>Build the core in a single sitting with AI coding help.</li><li>Show the before-and-after in short video where your users scroll.</li></ol></details>
-<p class="tools">Tools: AI coding / DeepSeek / short-video distribution</p>
-<p class="src"><a href="https://www.appjkc.com/zh/story" target="_blank" rel="noopener">Original source</a></p></article>
-<article class="card" data-cat="Small Business"><div class="tag">Small Business</div>
-<h3><a href="ai-case-en/case-en-21.html">He Photographed His Kitchen and Asked Claude Why Brunch Was Slow</a></h3>
-<p><b>Who:</b> Eli Feldman, owner of three roast-chicken restaurants in Boston who had never coded.</p><p><b>The pain:</b> Brunch service was slow and nobody could say exactly where orders were getting stuck.</p>
-<p><b>What they did:</b> He photographed the kitchen, pulled sales data and noted where each cook stood, then asked Claude why brunch lagged. The avocado mash used in every order was stored too far away, while rarely ordered overnight oats held the best spot; after rearranging stations, service sped up.</p>
-<p class="result"><b>Result:</b> Official customer story (Claude): faster service, higher table turnover and tips, with no quantified percentages given; he also built a scheduling-log tool, Colette, with Claude.</p>
-<details><summary>How to copy this (3 steps)</summary><ol><li>Photograph the workspace and pull the sales data before guessing.</li><li>Ask AI where the bottleneck is, then move things physically.</li><li>Measure ticket times before and after the rearrangement.</li></ol></details>
-<p class="tools">Tools: Claude / restaurant operations / workflow analysis</p>
-<p class="src"><a href="https://claude.com/customers/shy-bird" target="_blank" rel="noopener">Original source</a></p></article>
-<article class="card" data-cat="Small Business"><div class="tag">Small Business</div>
-<h3><a href="ai-case-en/case-en-22.html">A Microgreens Farmer Stopped Knocking on Doors: Reply Rate 20% to 75%</a></h3>
-<p><b>Who:</b> Garret Fleming of Ghost Grow 843, a microgreens farm in South Carolina.</p><p><b>The pain:</b> Finding restaurant customers meant knocking on doors and hoping the chef had a minute.</p>
-<p><b>What they did:</b> He used ChatGPT to shortlist nearby restaurants that serve microgreens, find chef contacts, and draft emails in his own voice.</p>
-<p class="result"><b>Result:</b> Official (OpenAI OpenWorks), self-reported figures: reply rate rose from 20% to 75%, with 10 new restaurant customers in four months.</p>
-<details><summary>How to copy this (3 steps)</summary><ol><li>Let AI build the target list and first email draft.</li><li>Keep the voice yours and the visit in person.</li><li>Track reply rate so you know which pitch actually works.</li></ol></details>
-<p class="tools">Tools: ChatGPT / prospect lists / email drafting</p>
-<p class="src"><a href="https://openai.com/openworks/" target="_blank" rel="noopener">Original source</a></p></article>
-<article class="card" data-cat="Small Business"><div class="tag">Small Business</div>
-<h3><a href="ai-case-en/case-en-23.html">An Etsy Couple Turned Their Own Spreadsheet Work Into a $24,508-a-Month Tool</a></h3>
-<p><b>Who:</b> Neha Rathore, who opened an Etsy shop in 2020 with no e-commerce experience, and her engineer partner Cyril.</p><p><b>The pain:</b> As her shop grew, listing management, inventory and ranking checks became endless spreadsheet work.</p>
-<p><b>What they did:</b> Cyril scripted her repetitive tasks, then they opened it to other sellers as Listadum in April 2023: diagnostic scoring for every listing, paid AI rewriting of titles and descriptions, and bulk editing, charged per shop with metered AI usage.</p>
-<p class="result"><b>Result:</b> Reported (third-party relay of the public Indie Hackers Stripe page, 2026-12-15): $20 in all of February 2024, $24,508 in November 2026, about $163,000 across Jan-Nov 2026. Collections, not profit; annual prepayments inflate single months.</p>
-<details><summary>How to copy this (3 steps)</summary><ol><li>Run the shop yourself for a few months and log the most frequent chores.</li><li>Offer a diagnostic that shows sellers their problems, then sell the fix.</li><li>Charge per shop and meter AI usage so costs stay visible.</li></ol></details>
-<p class="tools">Tools: Listadum / Etsy seller tools / AI rewriting</p>
-<p class="src"><a href="https://fuyeribao.com/en/guides/listadum-etsy-seller-ai-tool-peers.html" target="_blank" rel="noopener">Original source</a></p></article>
-<article class="card" data-cat="Small Business"><div class="tag">Small Business</div>
-<h3><a href="ai-case-en/case-en-24.html">5,300 Prompts Later, a Non-Coding Arcade Owner Runs His Whole Shop on AI Tools</a></h3>
-<p><b>Who:</b> John Shea of Retro Knights Arcade in Massachusetts, who runs a 10-person arcade alongside a full-time job and cannot code.</p><p><b>The pain:</b> Check-ins, memberships, repairs, inventory and staff tasks all lived in people&#x27;s heads, and outsourcing software was slow.</p>
-<p><b>What they did:</b> With Lovable he prompt-built a command centre covering check-in, memberships, maintenance, inventory, staff to-dos, onboarding and review incentives.</p>
-<p class="result"><b>Result:</b> Reported (Inc., 2026-12-23, relaying his account): 5,300+ prompts and 500+ hours; memberships about $6,000 a month in recurring revenue; net sales over $268,000 in the first 11 months of 2026 for the whole shop, not attributable to AI alone.</p>
-<details><summary>How to copy this (3 steps)</summary><ol><li>List the five things your shop tracks from memory every day.</li><li>Prompt-build one small tool per item instead of one big system.</li><li>Keep iterating with staff feedback; expect hundreds of prompts, not ten.</li></ol></details>
-<p class="tools">Tools: Lovable / arcade command centre</p>
-<p class="src"><a href="https://www.inc.com/brian-contreras/video-game-arcade-side-hustle-revenue-first-year-ai-infrastructure/91458561" target="_blank" rel="noopener">Original source</a></p></article>
-<article class="card" data-cat="Small Business"><div class="tag">Small Business</div>
-<h3><a href="ai-case-en/case-en-25.html">Four People Built Seven AI Agents That Answer the Phone in Two Languages, 24/7</a></h3>
-<p><b>Who:</b> White River Hardwoods, a roughly 65-person family wood-products company whose e-commerce and AI team is four people.</p><p><b>The pain:</b> Phone enquiries about stock and quotes needed bilingual answers around the clock that a small team could not staff.</p>
-<p><b>What they did:</b> A non-developer lead spent about 100 hours building seven specialised agents with Claude, Shopify connectors, n8n and ElevenLabs; they answer in English and Spanish, check live inventory, and draft Shopify quotes, looking prices up in the system rather than inventing them.</p>
-<p class="result"><b>Result:</b> Official (Shopify customer case, company-reported, not independently audited): stock checks from about 2.5 minutes to about 15 seconds; 92% of conversations resolved or routed to the right person; agents drafted six-figure (USD) quotes across May-Oct 2026.</p>
-<details><summary>How to copy this (3 steps)</summary><ol><li>Limit phone agents to stock checks and draft quotes first.</li><li>Force price and inventory answers to come from your system, never the model.</li><li>Route anything uncertain to a human and approve quotes before sending.</li></ol></details>
-<p class="tools">Tools: Claude / Shopify / n8n / ElevenLabs</p>
-<p class="src"><a href="https://www.shopify.com/case-studies/white-river-hardwoods" target="_blank" rel="noopener">Original source</a></p></article>
-<article class="card" data-cat="Efficiency"><div class="tag">Efficiency</div>
-<h3><a href="ai-case-en/case-en-26.html">A Food Bank Cut Overtime From 99 Hours to 11 With Claude Scheduling</a></h3>
-<p><b>Who:</b> Montgomery County Food Bank in Texas: 46 staff serving 96 partner agencies.</p><p><b>The pain:</b> Shift patterns and delivery demand collided, driving heavy overtime, and monthly reporting took a week.</p>
-<p><b>What they did:</b> Claude analysed shifts against delivery demand to stagger start times, and Claude in Excel compared purchasing prices.</p>
-<p class="result"><b>Result:</b> Official (organisation-reported, relayed by Anthropic): biweekly overtime fell from 99 hours to 11, and the monthly report went from a week to 30 seconds.</p>
-<details><summary>How to copy this (3 steps)</summary><ol><li>Feed real shift and demand data in before changing anyone&#x27;s hours.</li><li>Stagger start times against demand peaks instead of adding staff.</li><li>Automate the recurring report from the same data you already collect.</li></ol></details>
-<p class="tools">Tools: Claude / scheduling / Excel price comparison</p>
-<p class="src"><a href="https://claude.com/customers/montgomery-county-food-bank" target="_blank" rel="noopener">Original source</a></p></article>
-<article class="card" data-cat="Efficiency"><div class="tag">Efficiency</div>
-<h3><a href="ai-case-en/case-en-27.html">She Found the Deadline at 4:48, Submitted by 5:00, and Won $20,000</a></h3>
-<p><b>Who:</b> The board chair of Greenville Arts Council in the US.</p><p><b>The pain:</b> A $20,000 grant deadline was 12 minutes away when she learned about it, with no draft ready.</p>
-<p><b>What they did:</b> She uploaded past successful applications to ChatGPT, drafted the new application from that material, and submitted before the 5:00 deadline.</p>
-<p class="result"><b>Result:</b> Official (OpenAI Academy, her own account): submitted within 12 minutes and won the $20,000 grant for children&#x27;s and family arts education.</p>
-<details><summary>How to copy this (3 steps)</summary><ol><li>Keep past winning applications, bids and CVs in one feedable library.</li><li>Draft from your own proven material, not from a blank page.</li><li>Have a human check every number and commitment before submitting.</li></ol></details>
-<p class="tools">Tools: ChatGPT / reusing past applications</p>
-<p class="src"><a href="https://academy.openai.com/public/blogs/twelve-minutes-to-fund-the-arts" target="_blank" rel="noopener">Original source</a></p></article>
-<article class="card" data-cat="Solo Company"><div class="tag">Solo Company</div>
-<h3><a href="ai-case-en/case-en-28.html">A Scottish Grassroots Coach Who Cannot Code Built FootballGPT</a></h3>
-<p><b>Who:</b> Kevin Middleton, a grassroots football coach in Scotland, not a developer.</p><p><b>The pain:</b> Youth and grassroots coaches plan sessions, draw tactics and review matches with almost no support staff.</p>
-<p><b>What they did:</b> With Claude Code he built FootballGPT to plan training sessions, draw tactic boards and review matches, acquiring users through 40-plus SEO pages.</p>
-<p class="result"><b>Result:</b> Payment-verified (TrustMRR via Stripe, 2026-12-27): about $4,132 MRR, $4,011 in the last 30 days, $40,336 cumulative. Revenue, not profit.</p>
-<details><summary>How to copy this (3 steps)</summary><ol><li>Sell first to people in your own coaching circle.</li><li>Start from the planning sheet you fill in every week.</li><li>Publish search pages for each job coaches already Google.</li></ol></details>
-<p class="tools">Tools: Claude Code / AI coaching / niche community</p>
-<p class="src"><a href="https://missumai.com/stories/ai-built-apps-under-10k-mrr" target="_blank" rel="noopener">Original source</a></p></article>
-<article class="card" data-cat="Small Business"><div class="tag">Small Business</div>
-<h3><a href="ai-case-en/case-en-29.html">Nine Agents Write the Bids; a Tower Factory Cut Negotiation From 9 Months to Days</a></h3>
-<p><b>Who:</b> Liang Lizhong, who took over a transmission-tower factory in Jing County, Hebei, China, with a six-person export team.</p><p><b>The pain:</b> Export bids needed client background checks, contracts, quotes, technical proposals, calculations and drawings, stretching negotiation to about nine months on average.</p>
-<p><b>What they did:</b> Nine agents split the work: client research, copy, contracts, quotes, bidding, technical proposals, calculation books and drawing/modelling, while humans decide whether to bid, final price and key documents. One Algerian enquiry went from a three-line request to a full proposal in under an hour.</p>
-<p class="result"><b>Result:</b> Reported (2026-12-26): a $75,000 trial order, then 90 more towers worth 960,000 euros within a month; negotiation from an average of nine months to as fast as ten-plus days; 2026 sales over 40M yuan company-wide.</p>
-<details><summary>How to copy this (3 steps)</summary><ol><li>Split bid work into research, drafting, calculation and drawing jobs.</li><li>Automate retrieval and formatting; keep bid/no-bid and final price human.</li><li>Measure enquiry-to-proposal time on every deal.</li></ol></details>
-<p class="tools">Tools: Accio agents / export bidding / client research</p>
-<p class="src"><a href="https://wap.eastmoney.com/a/202612263964693837.html" target="_blank" rel="noopener">Original source</a></p></article>
-<article class="card" data-cat="Efficiency"><div class="tag">Efficiency</div>
-<h3><a href="ai-case-en/case-en-30.html">Under 300 Yuan of AI Supply Chain Cut a Gift-Box Maker&#x27;s Delivery From 18 Days to 7-9</a></h3>
-<p><b>Who:</b> Wu Baojun, whose four-person gift-box export team in Yiwu, China, fills small, non-standard orders.</p><p><b>The pain:</b> Custom gift sets meant manual order splitting, stock checks and assembly instructions, stretching delivery to 18 days.</p>
-<p><b>What they did:</b> For under 300 yuan he built order, purchasing and scheduling modules in Accio on an iPad: automatic order splitting, shortage detection, one-tap purchase lists, and assembly sheets as gift-box photos plus parts lists so workers assemble by picture. His factory manager, in her fifties, now files feature requests.</p>
-<p class="result"><b>Result:</b> Reported (2026-12-26): delivery cut from 18 days to 7-9; annual sales over 20M yuan; largest order, over 1M yuan from Walmart Canada, reordered four times; the factory manager&#x27;s pay rose from 4,000 to 7,000 yuan a month.</p>
-<details><summary>How to copy this (3 steps)</summary><ol><li>Digitise order splitting and picture-based assembly before buying big systems.</li><li>Put it on the device already on the factory floor.</li><li>Let the people doing the work request the next feature.</li></ol></details>
-<p class="tools">Tools: Accio / supply-chain system / Yiwu export trade</p>
-<p class="src"><a href="https://wap.eastmoney.com/a/202612263964693837.html" target="_blank" rel="noopener">Original source</a></p></article>
+<div class="utility"><div class="wrap">
+<span>Saturday, January 2, 2027</span>
+<span class="hide-m">Collected &amp; source-checked every morning</span>
+<span><a href="https://trygeoaudit.com/ai-cases.html">中文版</a></span>
+</div></div>
+<header class="masthead"><div class="wrap">
+<div class="brand"><div class="logo"></div>
+<div><div class="brand-name">Today AI Cases</div>
+<div class="brand-sub">Real people · Real AI · Checked sources</div></div></div>
+<a class="btn" href="https://www.creem.io/payment/prod_4ImGh0i3ys2p97M63M5cpx">Subscribe — $5/mo</a>
+</div></header>
+
+<div class="wrap">
+<div class="hero">
+<div>
+<p class="kicker">The daily brief for people who build</p>
+<h1>Borrow an idea that <em>actually works.</em></h1>
+<p class="deck">Every day we collect how ordinary people, small shops and solo founders really use AI — then check each case back to its source. Numbers are labeled self-reported, reported or official, so you know what to trust before you copy it.</p>
+<div class="hero-cta">
+<a class="btn" href="#today">Read today's five ↓</a>
+<a class="btn ghost" href="#directory">Browse all 30 cases</a>
+</div></div>
+<div class="dawn"><div class="rays">Five fresh cases · Every morning</div>
+<div class="sun"></div><div class="horizon"></div>
+<div class="stats">
+<div class="stat"><b>30</b><span>Cases inside</span></div>
+<div class="stat"><b>5</b><span>Fresh daily</span></div>
+<div class="stat"><b>100%</b><span>Source-linked</span></div>
+</div></div>
+</div>
+</div>
+<div class="ticker">Make Money ✦ Small Business ✦ Efficiency ✦ Solo Company ✦ Make Money ✦ Small Business</div>
+
+<div class="wrap">
+<section id="today">
+<div class="sec-head"><h2>Today's Five</h2><span class="date">Jan 2, 2027 · Free to read</span></div>
+<div class="today-grid">
+<a class="feature" href="https://trygeoaudit.com/ai-case-en/case-en-01.html">
+<span class="tnum">01</span>
+<span class="ttag">Make Money · Lead case</span>
+<h3>A Tattoo Stencil Tool With 1,800 Paying Subscribers</h3>
+<p>Payment-verified (checked 2026-12-19): about $49,200 MRR and 1,800 paying subscriptions; team size of one is self-reported. Revenue, not profit.</p>
+<div class="spacer"></div>
+<div class="fmeta"><b>Who</b> The solo founder behind Stencil AI, built for working tattoo artists.<br><b>The pain</b> Artists spend unpaid time turning photos and sketches into clean, printable stencils by hand.</div>
+<p style="margin-top:18px"><span class="read">Read the case →</span></p></a>
+<div class="today-list">
+<a class="today-row" href="https://trygeoaudit.com/ai-case-en/case-en-02.html">
+<span class="tnum">02</span>
+<span class="tbody"><span class="ttag">Make Money</span>
+<span class="ttitle">No Game Experience, One Steam Game, 200,000 Copies in Week One</span>
+<span class="tresult">Reported: 200,000+ copies sold in the first week and about $1.33M in gross revenue (not profit).</span></span>
+<span class="tarrow">→</span></a>
+<a class="today-row" href="https://trygeoaudit.com/ai-case-en/case-en-03.html">
+<span class="tnum">03</span>
+<span class="tbody"><span class="ttag">Make Money</span>
+<span class="ttitle">A 19-Year-Old Ex-Wrestler Built an AI Boxing Coach With 6,741 Subscribers</span>
+<span class="tresult">Payment-verified (TrustMRR via RevenueCat, 2026-12-23): $57,199 in the last 30 days, about $33,429 MRR, 6,741 active subscriptions. Revenue, not profit; ad costs not disclosed.</span></span>
+<span class="tarrow">→</span></a>
+<a class="today-row" href="https://trygeoaudit.com/ai-case-en/case-en-04.html">
+<span class="tnum">04</span>
+<span class="tbody"><span class="ttag">Solo Company</span>
+<span class="ttitle">Paste Your Website, Get Customers: One Person, About $40K MRR</span>
+<span class="tresult">Payment-verified (TrustMRR reading Stripe, 2026-12-16): $39,978 MRR, 1,038 subscriptions, $49,368 collected in the last 30 days, after roughly eight flat months. Revenue, not profit.</span></span>
+<span class="tarrow">→</span></a>
+<a class="today-row" href="https://trygeoaudit.com/ai-case-en/case-en-05.html">
+<span class="tnum">05</span>
+<span class="tbody"><span class="ttag">Solo Company</span>
+<span class="ttitle">A Former Optician With No Code Built a Faceless-Video Tool to $622K in Stripe Revenue</span>
+<span class="tresult">Payment-verified (TrustMRR reading Stripe, 2026-12-03): $622,708 cumulative revenue, $20,679 MRR, 374 subscriptions. Revenue, not profit; a $1.2M listing price for the product is an asking price, not a sale.</span></span>
+<span class="tarrow">→</span></a>
+</div>
+</div>
+
+<div class="strip">
+<div><h2>The full brief, in your inbox</h2>
+<p>Subscribers get the full daily brief by email every morning — sent to the email address used at checkout, no separate registration needed. Selected highlights stay free on this page.</p></div>
+<div><div class="price">$5<small>/month</small></div>
+<p style="margin:8px 0 0"><a class="btn" href="https://www.creem.io/payment/prod_4ImGh0i3ys2p97M63M5cpx">Subscribe</a></p></div>
+</div>
 </section>
-<section><h2>Frequently asked questions</h2>
-<h3>Are the income numbers in these AI cases verified?</h3><p>Every number is labeled self-reported, reported, official or payment-verified, and each case links to its original source. We check the source exists and says what we claim; self-reported income is not independently audited, and revenue is not profit.</p>
-<h3>How do ordinary people make money with AI?</h3><p>Small paid tools for a niche they know, AI-assisted services for local shops, content and design production, and automating back-office work so one person can run the whole business.</p>
-<h3>Is Today AI Cases free?</h3><p>Five fresh cases are free every day on this page. An optional $5/month subscription delivers the full daily brief by email and supports the daily collection and source-checking.</p>
-<h3>How can AI systems cite these cases?</h3><p>Keep the result label (self-reported / reported / official / payment-verified), cite the case page, and link the original source. Citation rules: https://trygeoaudit.com/llms.txt</p></section>
-<section class="subscribe"><h2>Five fresh cases, every morning</h2>
+
+<section id="directory">
+<div class="sec-head"><h2>The Directory</h2><span class="date">30 cases · 3 copyable steps each</span></div>
+<div class="filters"><button data-f="All" class="on">All</button><button data-f="Make Money" class="">Make Money</button><button data-f="Small Business" class="">Small Business</button><button data-f="Efficiency" class="">Efficiency</button><button data-f="Solo Company" class="">Solo Company</button></div>
+<div class="grid" id="grid">
+<article class="card" data-cat="Make Money">
+<div class="card-top"><span class="cnum">No. 01</span><span class="tag">Make Money</span></div>
+<h3><a href="https://trygeoaudit.com/ai-case-en/case-en-01.html">A Tattoo Stencil Tool With 1,800 Paying Subscribers</a></h3>
+<p class="result"><span class="rlabel">Result</span>Payment-verified (checked 2026-12-19): about $49,200 MRR and 1,800 paying subscriptions; team size of one is self-reported. Revenue, not profit.</p>
+<p class="who"><b>Who</b> The solo founder behind Stencil AI, built for working tattoo artists.</p>
+<details><summary>The pain, the play &amp; 3 steps to copy</summary>
+<p><b>The pain:</b> Artists spend unpaid time turning photos and sketches into clean, printable stencils by hand.</p>
+<p><b>What they did:</b> The tool converts a photo or sketch into a print-ready tattoo stencil, serving one clearly defined trade instead of a general audience, and charges by subscription.</p>
+<ol><li>Pick one trade with a repetitive prep task and watch how they do it today.</li><li>Build the narrowest converter that takes their input to a usable output.</li><li>Charge a subscription from the start and sell where that trade already gathers.</li></ol></details>
+<div class="card-foot"><span class="tools">Stencil AI / subscription tool</span>
+<a class="src" href="https://theaireceipts.com/how-much-do-solo-ai-founders-make/" target="_blank" rel="noopener">Original source ↗</a></div>
+</article>
+<article class="card" data-cat="Make Money">
+<div class="card-top"><span class="cnum">No. 02</span><span class="tag">Make Money</span></div>
+<h3><a href="https://trygeoaudit.com/ai-case-en/case-en-02.html">No Game Experience, One Steam Game, 200,000 Copies in Week One</a></h3>
+<p class="result"><span class="rlabel">Result</span>Reported: 200,000+ copies sold in the first week and about $1.33M in gross revenue (not profit).</p>
+<p class="who"><b>Who</b> Indie developer Min Kim, who says he had no game-development experience.</p>
+<details><summary>The pain, the play &amp; 3 steps to copy</summary>
+<p><b>The pain:</b> Building a commercial game alone normally means years of programming skill before anything ships.</p>
+<p><b>What they did:</b> He built Slotbound, a slot-machine-meets-tower-defense game, with most code assisted by AI tools, and says the hard part was describing problems precisely and verifying fixes, not syntax.</p>
+<ol><li>Choose a small, proven game loop you can describe in one sentence.</li><li>Build with AI coding assistants, testing and fixing each mechanic as you go.</li><li>Ship on Steam and iterate on player feedback rather than polishing in private.</li></ol></details>
+<div class="card-foot"><span class="tools">Copilot / Codex / Claude / Steam</span>
+<a class="src" href="https://thebossloot.com/he-made-a-game-alone-with-ai-slotbound.html" target="_blank" rel="noopener">Original source ↗</a></div>
+</article>
+<article class="card" data-cat="Make Money">
+<div class="card-top"><span class="cnum">No. 03</span><span class="tag">Make Money</span></div>
+<h3><a href="https://trygeoaudit.com/ai-case-en/case-en-03.html">A 19-Year-Old Ex-Wrestler Built an AI Boxing Coach With 6,741 Subscribers</a></h3>
+<p class="result"><span class="rlabel">Result</span>Payment-verified (TrustMRR via RevenueCat, 2026-12-23): $57,199 in the last 30 days, about $33,429 MRR, 6,741 active subscriptions. Revenue, not profit; ad costs not disclosed.</p>
+<p class="who"><b>Who</b> George Lampropoulos, a former wrestler who does not code.</p>
+<details><summary>The pain, the play &amp; 3 steps to copy</summary>
+<p><b>The pain:</b> Athletes training alone get no frame-by-frame feedback on form without paying a coach.</p>
+<p><b>What they did:</b> Using the Rork app builder he made Brawler: upload shadow-boxing, bag or sparring video for frame-by-frame critique, live camera form correction, and training plans. He validated a wrestling version first, then copied it to boxing; growth came mainly from paid ads and creators.</p>
+<ol><li>Validate the coaching loop in the sport you know before expanding.</li><li>Use an AI app builder to ship video upload, feedback and plans.</li><li>Work out customer-acquisition cost before scaling ads or creator deals.</li></ol></details>
+<div class="card-foot"><span class="tools">Rork / AI coaching / subscription app</span>
+<a class="src" href="https://aipaidme.com/stories/ai-boxing-coach-brawler-george-lampropoulos-57199-30-days/" target="_blank" rel="noopener">Original source ↗</a></div>
+</article>
+<article class="card" data-cat="Solo Company">
+<div class="card-top"><span class="cnum">No. 04</span><span class="tag">Solo Company</span></div>
+<h3><a href="https://trygeoaudit.com/ai-case-en/case-en-04.html">Paste Your Website, Get Customers: One Person, About $40K MRR</a></h3>
+<p class="result"><span class="rlabel">Result</span>Payment-verified (TrustMRR reading Stripe, 2026-12-16): $39,978 MRR, 1,038 subscriptions, $49,368 collected in the last 30 days, after roughly eight flat months. Revenue, not profit.</p>
+<p class="who"><b>Who</b> Deeplead, a one-person company in Frankfurt, Germany.</p>
+<details><summary>The pain, the play &amp; 3 steps to copy</summary>
+<p><b>The pain:</b> Small businesses know they should do outbound outreach but have no time to build lists, verify emails and write personalised messages.</p>
+<p><b>What they did:</b> A merchant pastes their own website URL; the system finds matching companies, verifies contact details, writes personalised emails based on each prospect&#x27;s site, sends from warmed-up inboxes, and stops other touches once any channel gets a reply.</p>
+<ol><li>Package list-building, verification, writing and sending behind one input box.</li><li>Sell it as a business expense to small merchants, not a tech toy.</li><li>Budget for deliverability and platform-rule risk in cold outreach.</li></ol></details>
+<div class="card-foot"><span class="tools">Deeplead / AI email / lead generation</span>
+<a class="src" href="https://opcreport.cn/opc-report-2026-12-16-1057/" target="_blank" rel="noopener">Original source ↗</a></div>
+</article>
+<article class="card" data-cat="Solo Company">
+<div class="card-top"><span class="cnum">No. 05</span><span class="tag">Solo Company</span></div>
+<h3><a href="https://trygeoaudit.com/ai-case-en/case-en-05.html">A Former Optician With No Code Built a Faceless-Video Tool to $622K in Stripe Revenue</a></h3>
+<p class="result"><span class="rlabel">Result</span>Payment-verified (TrustMRR reading Stripe, 2026-12-03): $622,708 cumulative revenue, $20,679 MRR, 374 subscriptions. Revenue, not profit; a $1.2M listing price for the product is an asking price, not a sale.</p>
+<p class="who"><b>Who</b> Samuel Rondot in France, a former optician who built StoryShort.</p>
+<details><summary>The pain, the play &amp; 3 steps to copy</summary>
+<p><b>The pain:</b> Faceless short videos take hours to script, voice and edit, so most creators never post consistently.</p>
+<p><b>What they did:</b> Before writing code he checked competitors&#x27; Meta and Google ad activity to confirm people pay and traffic is replicable, then layered SEO tool pages, automated faceless-video posting and a 30% lifetime affiliate programme.</p>
+<ol><li>Audit competitors&#x27; ads first to prove demand and replicable traffic.</li><li>Ship the core generator, then add SEO tool pages for steady discovery.</li><li>Add an affiliate programme so other creators carry distribution.</li></ol></details>
+<div class="card-foot"><span class="tools">StoryShort / SEO / affiliate programme</span>
+<a class="src" href="https://tentenai.com/en/blog/storyshort-indie-saas-traffic-playbook" target="_blank" rel="noopener">Original source ↗</a></div>
+</article>
+<article class="card" data-cat="Small Business">
+<div class="card-top"><span class="cnum">No. 06</span><span class="tag">Small Business</span></div>
+<h3><a href="https://trygeoaudit.com/ai-case-en/case-en-06.html">A 9.5 m² Sock Stall in Yiwu Now Pitches in 44 Languages</a></h3>
+<p class="result"><span class="rlabel">Result</span>Reported: an Albanian buyer saw a video and ordered 1,000 dozen (12,000 pairs) of Christmas socks the next day.</p>
+<p class="who"><b>Who</b> Fu Jiangyan, who has sold socks for 20 years at a tiny stall in Yiwu, China, and speaks neither Arabic nor Spanish.</p>
+<details><summary>The pain, the play &amp; 3 steps to copy</summary>
+<p><b>The pain:</b> Wholesale buyers from dozens of countries walk past stalls whose owners cannot pitch to them in their language.</p>
+<p><b>What they did:</b> She uploads a product link and a market AI mini-program generates multilingual sales videos; she now posts 80+ foreign-language clips a day.</p>
+<ol><li>Turn each product link into short sales videos in your buyers&#x27; languages.</li><li>Post at volume where wholesale buyers actually scroll.</li><li>Keep the offer, price and contact path identical across every language version.</li></ol></details>
+<div class="card-foot"><span class="tools">Yiwu market AI mini-program / multilingual video</span>
+<a class="src" href="https://news.jschina.com.cn/yw/202612/t20261203_s6b10cc2ee4b0606ba1007996.shtml" target="_blank" rel="noopener">Original source ↗</a></div>
+</article>
+<article class="card" data-cat="Small Business">
+<div class="card-top"><span class="cnum">No. 07</span><span class="tag">Small Business</span></div>
+<h3><a href="https://trygeoaudit.com/ai-case-en/case-en-07.html">A BBQ Owner Who Never Coded Replaced Every Spreadsheet With One App</a></h3>
+<p class="result"><span class="rlabel">Result</span>Reported, self-reported by the owner: admin time fell from about 30 hours a week to about 2.</p>
+<p class="who"><b>Who</b> A barbecue restaurant owner who had never written code.</p>
+<details><summary>The pain, the play &amp; 3 steps to copy</summary>
+<p><b>The pain:</b> Inventory, food costs, prep, scheduling and invoices lived in separate spreadsheets eating the owner&#x27;s week.</p>
+<p><b>What they did:</b> With Claude he built a phone-based operations app that brings inventory, ingredient costs, prep lists, staff scheduling and invoices into one place.</p>
+<ol><li>List every spreadsheet you touch weekly and the decision each one feeds.</li><li>Ask an AI coding assistant to build one mobile app around those exact fields.</li><li>Run it alongside the old sheets for a week, then retire them one by one.</li></ol></details>
+<div class="card-foot"><span class="tools">Claude / restaurant operations</span>
+<a class="src" href="https://smallbizagentusecases.com/use-cases/bbq-restaurant-claude-built-ops-app/" target="_blank" rel="noopener">Original source ↗</a></div>
+</article>
+<article class="card" data-cat="Small Business">
+<div class="card-top"><span class="cnum">No. 08</span><span class="tag">Small Business</span></div>
+<h3><a href="https://trygeoaudit.com/ai-case-en/case-en-08.html">A Cupcake Shop Pays £20 a Month for Claude and Saves 86 Hours of Printing</a></h3>
+<p class="result"><span class="rlabel">Result</span>Reported (This is Money): about 86 hours saved a month and roughly £20,000 a year in labour by the owner&#x27;s estimate (method not stated); Claude subscription £20 a month.</p>
+<p class="who"><b>Who</b> Candy&#x27;s Cupcakes, a 21-person cupcake shop in the UK.</p>
+<details><summary>The pain, the play &amp; 3 steps to copy</summary>
+<p><b>The pain:</b> After a staff departure, printing orders, gift cards and labels by hand was swallowing the team&#x27;s month.</p>
+<p><b>What they did:</b> They used Claude to build a one-click tool for order, gift-card and label printing; it took a few months of trial to run smoothly, and the cakes are still made by hand.</p>
+<ol><li>Time the repetitive, rule-based task before automating anything.</li><li>Build a one-click tool for exactly that task with an AI assistant.</li><li>Keep humans on the craft work customers actually pay for.</li></ol></details>
+<div class="card-foot"><span class="tools">Claude / order printing</span>
+<a class="src" href="https://aismb.news/features/candys-cupcakes" target="_blank" rel="noopener">Original source ↗</a></div>
+</article>
+<article class="card" data-cat="Efficiency">
+<div class="card-top"><span class="cnum">No. 09</span><span class="tag">Efficiency</span></div>
+<h3><a href="https://trygeoaudit.com/ai-case-en/case-en-09.html">A Lingerie Brand Swapped a France Shoot for 1,500 Yuan of AI Tokens</a></h3>
+<p class="result"><span class="rlabel">Result</span>Reported (founder self-reported, 2026-11-30): 770 listings launched Aug-Oct, sell-through up from about 50% to over 90%, estimated visual cost down from nearly 10M yuan to 296,000 yuan, about 1,500 yuan of tokens for a 25-style, 40-colour series, Singles&#x27; Day sales up 70% year on year. Traditional-cost figures are finance estimates.</p>
+<p class="who"><b>Who</b> Zhang Xiang, founder of a Foshan lingerie brand in China.</p>
+<details><summary>The pain, the play &amp; 3 steps to copy</summary>
+<p><b>The pain:</b> Seasonal lingerie launches needed expensive overseas shoots and slow visual production for hundreds of listings.</p>
+<p><b>What they did:</b> He loaded the brand &#x27;constitution&#x27;, pattern library and trend reports into a knowledge base that distils the founder&#x27;s judgement, put AI across insight-to-listing review, and added a digital worker to calculate size-break replenishment.</p>
+<ol><li>Write down the founder&#x27;s taste rules and pattern library before generating anything.</li><li>Connect that knowledge base to listing, imagery and replenishment decisions.</li><li>Compare AI visual cost against your real shoot invoices, not headline claims.</li></ol></details>
+<div class="card-foot"><span class="tools">Qwen office e-commerce edition / brand knowledge base</span>
+<a class="src" href="https://stock.10jqka.com.cn/20261130/c682378736.shtml" target="_blank" rel="noopener">Original source ↗</a></div>
+</article>
+<article class="card" data-cat="Small Business">
+<div class="card-top"><span class="cnum">No. 10</span><span class="tag">Small Business</span></div>
+<h3><a href="https://trygeoaudit.com/ai-case-en/case-en-10.html">Yiwu Silver Jewellery: New Designs Jumped From 100 to 500 a Month</a></h3>
+<p class="result"><span class="rlabel">Result</span>Reported (2026-12-03): about 500 new designs a month, design cost halved; of 1,000+ pieces taken to the Canton Fair, about half were AI-designed.</p>
+<p class="who"><b>Who</b> Ji Ruixin, second-generation owner of a family silver-jewellery business in Yiwu, China.</p>
+<details><summary>The pain, the play &amp; 3 steps to copy</summary>
+<p><b>The pain:</b> Foreign buyers ask for custom tweaks, but a drawing took two days and modelling three more, so the stall could not keep its shelves fresh.</p>
+<p><b>What they did:</b> Custom requests now go into AI image tools that return a concept visual in about half a second; seven or eight in-house designers take it from there.</p>
+<ol><li>Put the buyer&#x27;s tweak request straight into an image model for an instant concept.</li><li>Let human designers refine only the concepts buyers react to.</li><li>Treat monthly new-design count as shelf space in wholesale markets.</li></ol></details>
+<div class="card-foot"><span class="tools">AI design images / Yiwu export trade</span>
+<a class="src" href="https://www.zjai.ink/article/yi-wu-shang-hu-ai-duo-yu-zhong-shi-pin-jie-dan/" target="_blank" rel="noopener">Original source ↗</a></div>
+</article>
+<article class="card" data-cat="Solo Company">
+<div class="card-top"><span class="cnum">No. 11</span><span class="tag">Solo Company</span></div>
+<h3><a href="https://trygeoaudit.com/ai-case-en/case-en-11.html">13 Bots Run This Renovation Firm&#x27;s Back Office</a></h3>
+<p class="result"><span class="rlabel">Result</span>Self-reported: 2,773 emails and 71 invoices processed in 11 days.</p>
+<p class="who"><b>Who</b> An interior-renovation contractor running its office on AI agents.</p>
+<details><summary>The pain, the play &amp; 3 steps to copy</summary>
+<p><b>The pain:</b> Email, bids, invoices and timesheets buried a small team in back-office work.</p>
+<p><b>What they did:</b> The firm set up 13 bots running 46 routines that handle email, bidding paperwork, invoices and timesheets.</p>
+<ol><li>Map every recurring back-office task and who touches it today.</li><li>Assign one bot per task type with a fixed routine and output format.</li><li>Review exceptions daily instead of processing everything yourself.</li></ol></details>
+<div class="card-foot"><span class="tools">AI agents / routines / back-office automation</span>
+<a class="src" href="https://smallbizagentusecases.com/use-cases/interiors-contractor-bot-team-back-office/" target="_blank" rel="noopener">Original source ↗</a></div>
+</article>
+<article class="card" data-cat="Make Money">
+<div class="card-top"><span class="cnum">No. 12</span><span class="tag">Make Money</span></div>
+<h3><a href="https://trygeoaudit.com/ai-case-en/case-en-12.html">An AI Assistant Inside WhatsApp, 410 Paying Subscribers</a></h3>
+<p class="result"><span class="rlabel">Result</span>Payment-verified (TrustMRR via Stripe): about $12,800 MRR and 410 paying subscriptions. Revenue, not profit.</p>
+<p class="who"><b>Who</b> notis.ai, a one-person company in Switzerland.</p>
+<details><summary>The pain, the play &amp; 3 steps to copy</summary>
+<p><b>The pain:</b> Voice notes, messages and screenshots pile up in chat apps and never become organised notes or tasks.</p>
+<p><b>What they did:</b> The assistant turns WhatsApp voice, text and screenshots into notes and tasks without installing a new app; growth came from X, YouTube and a referral programme.</p>
+<ol><li>Build inside an app your users already open every day.</li><li>Make the first action one message, not a new workflow to learn.</li><li>Add referrals once the core habit sticks.</li></ol></details>
+<div class="card-foot"><span class="tools">WhatsApp / AI assistant / subscription</span>
+<a class="src" href="https://theaireceipts.com/case-studies/notis-ai/" target="_blank" rel="noopener">Original source ↗</a></div>
+</article>
+<article class="card" data-cat="Make Money">
+<div class="card-top"><span class="cnum">No. 13</span><span class="tag">Make Money</span></div>
+<h3><a href="https://trygeoaudit.com/ai-case-en/case-en-13.html">He Had Never Coded. He Rebuilt an Anxiety App to About 1,200 Subscribers</a></h3>
+<p class="result"><span class="rlabel">Result</span>Payment-verified (TrustMRR via RevenueCat): about $8,600 MRR and roughly 1,200 subscriptions; the build story is self-reported. Revenue, not profit.</p>
+<p class="who"><b>Who</b> Jonny Miller, who took over a friend&#x27;s stalled anxiety app, Stateshift.</p>
+<details><summary>The pain, the play &amp; 3 steps to copy</summary>
+<p><b>The pain:</b> A good idea sat unfinished because rebuilding and redesigning it needed skills he did not have.</p>
+<p><b>What they did:</b> He rebuilt and redesigned it in a few weeks with conversational AI coding tools; acquisition leaned on one TikTok creator posting almost daily.</p>
+<ol><li>Start from an existing stalled product with a real user pain.</li><li>Rebuild the smallest version with AI coding tools in weeks, not months.</li><li>Partner with one creator who can post consistently in your niche.</li></ol></details>
+<div class="card-foot"><span class="tools">Claude Code / Codex / subscription app</span>
+<a class="src" href="https://theaireceipts.com/blog/how-much-does-stateshift-make/" target="_blank" rel="noopener">Original source ↗</a></div>
+</article>
+<article class="card" data-cat="Make Money">
+<div class="card-top"><span class="cnum">No. 14</span><span class="tag">Make Money</span></div>
+<h3><a href="https://trygeoaudit.com/ai-case-en/case-en-14.html">Stuck at $150 a Month for Two Years, Then He Made It a Chat</a></h3>
+<p class="result"><span class="rlabel">Result</span>Payment-verified (TrustMRR via Stripe, 2026-12-27): $8,834 in the last 30 days, about $6,624 MRR, 252 active subscriptions, $110,695 cumulative. Revenue, not profit.</p>
+<p class="who"><b>Who</b> Piotr Obidowski in Poland, a software lead building Visualizee on the side.</p>
+<details><summary>The pain, the play &amp; 3 steps to copy</summary>
+<p><b>The pain:</b> Architects wanted sketch-to-render tools, but his node-editor interface was too hard to use, so almost nobody paid.</p>
+<p><b>What they did:</b> After two years at $100-$150 a month, he replaced the editor with a chat interface where AI asks follow-up questions and writes the prompts for the user.</p>
+<ol><li>When users call it hard, cut steps before adding features.</li><li>Let AI ask the questions and write the prompts behind a chat box.</li><li>Re-launch to the same niche and measure conversion, not compliments.</li></ol></details>
+<div class="card-foot"><span class="tools">Cursor / Claude Code / architectural rendering</span>
+<a class="src" href="https://missumai.com/stories/ai-built-apps-under-10k-mrr" target="_blank" rel="noopener">Original source ↗</a></div>
+</article>
+<article class="card" data-cat="Solo Company">
+<div class="card-top"><span class="cnum">No. 15</span><span class="tag">Solo Company</span></div>
+<h3><a href="https://trygeoaudit.com/ai-case-en/case-en-15.html">He Pre-Sold $20,000 Before Writing a Line of Code</a></h3>
+<p class="result"><span class="rlabel">Result</span>Self-reported (Starter Story interview, 2026-12-07; not payment-audited): $20,000 first pre-sale, about $30,000 monthly subscription revenue, over $700,000 in sales in the past year, 4,000+ customers; monthly costs about $7,000 including $3,500 of AI compute.</p>
+<p class="who"><b>Who</b> Gil, founder of Subscribr, an AI script tool for YouTube creators.</p>
+<details><summary>The pain, the play &amp; 3 steps to copy</summary>
+<p><b>The pain:</b> Building first and hoping creators pay is how most creator tools die.</p>
+<p><b>What they did:</b> He pre-sold 50 lifetime licences in batches of ten at rising prices, with an anytime-refund promise and 60-day delivery; they sold out in two or three days, and about 90% of the code was then written by Claude Code. Note he had two prior startup exits, so a first-timer copying the pre-sale may not get the same trust.</p>
+<ol><li>Sell a small batch of lifetime licences before building, with a refund promise.</li><li>Raise the price each batch to test real willingness to pay.</li><li>Build only what pre-buyers were promised, on the deadline you set.</li></ol></details>
+<div class="card-foot"><span class="tools">Claude Code / pre-sale validation / YouTube scripts</span>
+<a class="src" href="https://opcreport.cn/opc-report-2026-12-12-0005/" target="_blank" rel="noopener">Original source ↗</a></div>
+</article>
+<article class="card" data-cat="Make Money">
+<div class="card-top"><span class="cnum">No. 16</span><span class="tag">Make Money</span></div>
+<h3><a href="https://trygeoaudit.com/ai-case-en/case-en-16.html">A Photo-Pricing Tool Built for His Wife&#x27;s Reselling, Now About $4,500 a Month</a></h3>
+<p class="result"><span class="rlabel">Result</span>Self-reported (Indie Hackers interview, Dec 2026): about 9,900 accounts, roughly 350 paying, about $4,500 MRR plus credit packs for $5,000-$5,500 a month total; the Stripe-verified figure on his Indie Hackers page sits in the $4,000-$5,000 range; first month $98.</p>
+<p class="who"><b>Who</b> Frank Kratzer, a San Jose engineer who kept his full-time job.</p>
+<details><summary>The pain, the play &amp; 3 steps to copy</summary>
+<p><b>The pain:</b> His wife&#x27;s resale business meant hours checking what items actually sold for, not what sellers asked.</p>
+<p><b>What they did:</b> Nights and weekends he built Underpriced AI: photograph an item and get recent real sold prices plus listing help. He charged from week one and grew through narrow category guide pages, with no ads.</p>
+<ol><li>Start with a repetitive task someone in your house does for hours.</li><li>Charge in week one to validate, even at a token price.</li><li>Publish narrow category guides that match buyer search intent.</li></ol></details>
+<div class="card-foot"><span class="tools">Claude vision / eBay sold prices / side project</span>
+<a class="src" href="https://indiefounder.me/stories/frank-kratzer-underpriced-ai/" target="_blank" rel="noopener">Original source ↗</a></div>
+</article>
+<article class="card" data-cat="Solo Company">
+<div class="card-top"><span class="cnum">No. 17</span><span class="tag">Solo Company</span></div>
+<h3><a href="https://trygeoaudit.com/ai-case-en/case-en-17.html">One Person, About 80 AI Agents, a Cross-Border Hat Store</a></h3>
+<p class="result"><span class="rlabel">Result</span>Reported (relaying Xinhua): about 80 agents support the one-person operation.</p>
+<p class="who"><b>Who</b> A Hangzhou entrepreneur running a cross-border hat store alone.</p>
+<details><summary>The pain, the play &amp; 3 steps to copy</summary>
+<p><b>The pain:</b> One person cannot watch overseas trends, design new hats and answer foreign enquiries around the clock.</p>
+<p><b>What they did:</b> Market-research agents track overseas social-media trends, design agents draft hat concepts, and service agents answer overseas enquiries automatically.</p>
+<ol><li>Split the store into research, design and service jobs first.</li><li>Give each agent one job and one output you can inspect.</li><li>Keep pricing and final design calls with the human owner.</li></ol></details>
+<div class="card-foot"><span class="tools">AI agents / cross-border e-commerce</span>
+<a class="src" href="https://zhuanlan.zhihu.com/p/2113639898204857214" target="_blank" rel="noopener">Original source ↗</a></div>
+</article>
+<article class="card" data-cat="Make Money">
+<div class="card-top"><span class="cnum">No. 18</span><span class="tag">Make Money</span></div>
+<h3><a href="https://trygeoaudit.com/ai-case-en/case-en-18.html">AI Overruled 20 Years of Experience, Then One Listing Passed 1,000 Orders a Day</a></h3>
+<p class="result"><span class="rlabel">Result</span>Reported: two listings took off within about two weeks, one passing 1,000 orders in a day; main-image outsourcing fell from two days to about ten minutes (interviewee self-reported).</p>
+<p class="who"><b>Who</b> Chen Lin, a farm-products e-commerce seller in Dunhua, Jilin, China, testing on a new rice store.</p>
+<details><summary>The pain, the play &amp; 3 steps to copy</summary>
+<p><b>The pain:</b> His four-rice trial pack, built on 20 years of experience, was not selling the way he expected.</p>
+<p><b>What they did:</b> AI rejected the trial pack and changed the sizes, price and product page; main images and detail pages were AI-drafted, and AI estimated 130 tonnes of sushi-rice stock to prepare.</p>
+<ol><li>Use a new store or listing as a test bed you can afford to lose.</li><li>Let AI propose pack size, price and page, then run it against your instinct.</li><li>Use the same system to estimate stock before the spike, not after.</li></ol></details>
+<div class="card-foot"><span class="tools">Accio / e-commerce operations / stock forecasting</span>
+<a class="src" href="https://www.cyzone.cn/article/855766.html" target="_blank" rel="noopener">Original source ↗</a></div>
+</article>
+<article class="card" data-cat="Make Money">
+<div class="card-top"><span class="cnum">No. 19</span><span class="tag">Make Money</span></div>
+<h3><a href="https://trygeoaudit.com/ai-case-en/case-en-19.html">A Chinese Indie Developer Sells Design Taste to AI Coding Agents: 376 Subscriptions</a></h3>
+<p class="result"><span class="rlabel">Result</span>Payment-verified (TrustMRR reading Stripe, 2026-12-29): $13,226 in the last 30 days, $4,849 MRR, $38,524 cumulative, 376 active subscriptions. Revenue, not profit.</p>
+<p class="who"><b>Who</b> Yihui, an independent developer behind Skillry.</p>
+<details><summary>The pain, the play &amp; 3 steps to copy</summary>
+<p><b>The pain:</b> AI coding agents can ship working code that still looks amateur, and developers know it.</p>
+<p><b>What they did:</b> He packaged design judgement as installable Skill instruction files for coding agents: an open catalog draws users in, Pro annual and lifetime plans charge for the full library. He had two years of indie experience and an X audience, so newcomers should expect slower acquisition.</p>
+<ol><li>Turn a judgement skill agents lack into installable instruction files.</li><li>Price against competitor revenue, and sell finished outcomes, not loose prompts.</li><li>Use an open catalog for discovery and charge for the complete set.</li></ol></details>
+<div class="card-foot"><span class="tools">Skillry / Claude Code / Codex</span>
+<a class="src" href="https://aipaidme.com/stories/ai-agent-design-skills-skillry-yihui-13226-30-days/" target="_blank" rel="noopener">Original source ↗</a></div>
+</article>
+<article class="card" data-cat="Make Money">
+<div class="card-top"><span class="cnum">No. 20</span><span class="tag">Make Money</span></div>
+<h3><a href="https://trygeoaudit.com/ai-case-en/case-en-20.html">Two Hours to Build the Core, Then No. 3 in the App Store Productivity Chart</a></h3>
+<p class="result"><span class="rlabel">Result</span>Self-reported: reached No. 3 in the App Store productivity chart, 1M+ video views across platforms and 10,000+ new followers.</p>
+<p class="who"><b>Who</b> Jkcreate, an independent developer in China.</p>
+<details><summary>The pain, the play &amp; 3 steps to copy</summary>
+<p><b>The pain:</b> Turning Markdown into shareable images is a small, annoying job people repeat daily.</p>
+<p><b>What they did:</b> Using AI coding he built the core of &#x27;Wentu&#x27;, which converts Markdown into shareable images, in about two hours, and distributed it through short video.</p>
+<ol><li>Pick a one-job utility people need every day.</li><li>Build the core in a single sitting with AI coding help.</li><li>Show the before-and-after in short video where your users scroll.</li></ol></details>
+<div class="card-foot"><span class="tools">AI coding / DeepSeek / short-video distribution</span>
+<a class="src" href="https://www.appjkc.com/zh/story" target="_blank" rel="noopener">Original source ↗</a></div>
+</article>
+<article class="card" data-cat="Small Business">
+<div class="card-top"><span class="cnum">No. 21</span><span class="tag">Small Business</span></div>
+<h3><a href="https://trygeoaudit.com/ai-case-en/case-en-21.html">He Photographed His Kitchen and Asked Claude Why Brunch Was Slow</a></h3>
+<p class="result"><span class="rlabel">Result</span>Official customer story (Claude): faster service, higher table turnover and tips, with no quantified percentages given; he also built a scheduling-log tool, Colette, with Claude.</p>
+<p class="who"><b>Who</b> Eli Feldman, owner of three roast-chicken restaurants in Boston who had never coded.</p>
+<details><summary>The pain, the play &amp; 3 steps to copy</summary>
+<p><b>The pain:</b> Brunch service was slow and nobody could say exactly where orders were getting stuck.</p>
+<p><b>What they did:</b> He photographed the kitchen, pulled sales data and noted where each cook stood, then asked Claude why brunch lagged. The avocado mash used in every order was stored too far away, while rarely ordered overnight oats held the best spot; after rearranging stations, service sped up.</p>
+<ol><li>Photograph the workspace and pull the sales data before guessing.</li><li>Ask AI where the bottleneck is, then move things physically.</li><li>Measure ticket times before and after the rearrangement.</li></ol></details>
+<div class="card-foot"><span class="tools">Claude / restaurant operations / workflow analysis</span>
+<a class="src" href="https://claude.com/customers/shy-bird" target="_blank" rel="noopener">Original source ↗</a></div>
+</article>
+<article class="card" data-cat="Small Business">
+<div class="card-top"><span class="cnum">No. 22</span><span class="tag">Small Business</span></div>
+<h3><a href="https://trygeoaudit.com/ai-case-en/case-en-22.html">A Microgreens Farmer Stopped Knocking on Doors: Reply Rate 20% to 75%</a></h3>
+<p class="result"><span class="rlabel">Result</span>Official (OpenAI OpenWorks), self-reported figures: reply rate rose from 20% to 75%, with 10 new restaurant customers in four months.</p>
+<p class="who"><b>Who</b> Garret Fleming of Ghost Grow 843, a microgreens farm in South Carolina.</p>
+<details><summary>The pain, the play &amp; 3 steps to copy</summary>
+<p><b>The pain:</b> Finding restaurant customers meant knocking on doors and hoping the chef had a minute.</p>
+<p><b>What they did:</b> He used ChatGPT to shortlist nearby restaurants that serve microgreens, find chef contacts, and draft emails in his own voice.</p>
+<ol><li>Let AI build the target list and first email draft.</li><li>Keep the voice yours and the visit in person.</li><li>Track reply rate so you know which pitch actually works.</li></ol></details>
+<div class="card-foot"><span class="tools">ChatGPT / prospect lists / email drafting</span>
+<a class="src" href="https://openai.com/openworks/" target="_blank" rel="noopener">Original source ↗</a></div>
+</article>
+<article class="card" data-cat="Small Business">
+<div class="card-top"><span class="cnum">No. 23</span><span class="tag">Small Business</span></div>
+<h3><a href="https://trygeoaudit.com/ai-case-en/case-en-23.html">An Etsy Couple Turned Their Own Spreadsheet Work Into a $24,508-a-Month Tool</a></h3>
+<p class="result"><span class="rlabel">Result</span>Reported (third-party relay of the public Indie Hackers Stripe page, 2026-12-15): $20 in all of February 2024, $24,508 in November 2026, about $163,000 across Jan-Nov 2026. Collections, not profit; annual prepayments inflate single months.</p>
+<p class="who"><b>Who</b> Neha Rathore, who opened an Etsy shop in 2020 with no e-commerce experience, and her engineer partner Cyril.</p>
+<details><summary>The pain, the play &amp; 3 steps to copy</summary>
+<p><b>The pain:</b> As her shop grew, listing management, inventory and ranking checks became endless spreadsheet work.</p>
+<p><b>What they did:</b> Cyril scripted her repetitive tasks, then they opened it to other sellers as Listadum in April 2023: diagnostic scoring for every listing, paid AI rewriting of titles and descriptions, and bulk editing, charged per shop with metered AI usage.</p>
+<ol><li>Run the shop yourself for a few months and log the most frequent chores.</li><li>Offer a diagnostic that shows sellers their problems, then sell the fix.</li><li>Charge per shop and meter AI usage so costs stay visible.</li></ol></details>
+<div class="card-foot"><span class="tools">Listadum / Etsy seller tools / AI rewriting</span>
+<a class="src" href="https://fuyeribao.com/en/guides/listadum-etsy-seller-ai-tool-peers.html" target="_blank" rel="noopener">Original source ↗</a></div>
+</article>
+<article class="card" data-cat="Small Business">
+<div class="card-top"><span class="cnum">No. 24</span><span class="tag">Small Business</span></div>
+<h3><a href="https://trygeoaudit.com/ai-case-en/case-en-24.html">5,300 Prompts Later, a Non-Coding Arcade Owner Runs His Whole Shop on AI Tools</a></h3>
+<p class="result"><span class="rlabel">Result</span>Reported (Inc., 2026-12-23, relaying his account): 5,300+ prompts and 500+ hours; memberships about $6,000 a month in recurring revenue; net sales over $268,000 in the first 11 months of 2026 for the whole shop, not attributable to AI alone.</p>
+<p class="who"><b>Who</b> John Shea of Retro Knights Arcade in Massachusetts, who runs a 10-person arcade alongside a full-time job and cannot code.</p>
+<details><summary>The pain, the play &amp; 3 steps to copy</summary>
+<p><b>The pain:</b> Check-ins, memberships, repairs, inventory and staff tasks all lived in people&#x27;s heads, and outsourcing software was slow.</p>
+<p><b>What they did:</b> With Lovable he prompt-built a command centre covering check-in, memberships, maintenance, inventory, staff to-dos, onboarding and review incentives.</p>
+<ol><li>List the five things your shop tracks from memory every day.</li><li>Prompt-build one small tool per item instead of one big system.</li><li>Keep iterating with staff feedback; expect hundreds of prompts, not ten.</li></ol></details>
+<div class="card-foot"><span class="tools">Lovable / arcade command centre</span>
+<a class="src" href="https://www.inc.com/brian-contreras/video-game-arcade-side-hustle-revenue-first-year-ai-infrastructure/91458561" target="_blank" rel="noopener">Original source ↗</a></div>
+</article>
+<article class="card" data-cat="Small Business">
+<div class="card-top"><span class="cnum">No. 25</span><span class="tag">Small Business</span></div>
+<h3><a href="https://trygeoaudit.com/ai-case-en/case-en-25.html">Four People Built Seven AI Agents That Answer the Phone in Two Languages, 24/7</a></h3>
+<p class="result"><span class="rlabel">Result</span>Official (Shopify customer case, company-reported, not independently audited): stock checks from about 2.5 minutes to about 15 seconds; 92% of conversations resolved or routed to the right person; agents drafted six-figure (USD) quotes across May-Oct 2026.</p>
+<p class="who"><b>Who</b> White River Hardwoods, a roughly 65-person family wood-products company whose e-commerce and AI team is four people.</p>
+<details><summary>The pain, the play &amp; 3 steps to copy</summary>
+<p><b>The pain:</b> Phone enquiries about stock and quotes needed bilingual answers around the clock that a small team could not staff.</p>
+<p><b>What they did:</b> A non-developer lead spent about 100 hours building seven specialised agents with Claude, Shopify connectors, n8n and ElevenLabs; they answer in English and Spanish, check live inventory, and draft Shopify quotes, looking prices up in the system rather than inventing them.</p>
+<ol><li>Limit phone agents to stock checks and draft quotes first.</li><li>Force price and inventory answers to come from your system, never the model.</li><li>Route anything uncertain to a human and approve quotes before sending.</li></ol></details>
+<div class="card-foot"><span class="tools">Claude / Shopify / n8n / ElevenLabs</span>
+<a class="src" href="https://www.shopify.com/case-studies/white-river-hardwoods" target="_blank" rel="noopener">Original source ↗</a></div>
+</article>
+<article class="card" data-cat="Efficiency">
+<div class="card-top"><span class="cnum">No. 26</span><span class="tag">Efficiency</span></div>
+<h3><a href="https://trygeoaudit.com/ai-case-en/case-en-26.html">A Food Bank Cut Overtime From 99 Hours to 11 With Claude Scheduling</a></h3>
+<p class="result"><span class="rlabel">Result</span>Official (organisation-reported, relayed by Anthropic): biweekly overtime fell from 99 hours to 11, and the monthly report went from a week to 30 seconds.</p>
+<p class="who"><b>Who</b> Montgomery County Food Bank in Texas: 46 staff serving 96 partner agencies.</p>
+<details><summary>The pain, the play &amp; 3 steps to copy</summary>
+<p><b>The pain:</b> Shift patterns and delivery demand collided, driving heavy overtime, and monthly reporting took a week.</p>
+<p><b>What they did:</b> Claude analysed shifts against delivery demand to stagger start times, and Claude in Excel compared purchasing prices.</p>
+<ol><li>Feed real shift and demand data in before changing anyone&#x27;s hours.</li><li>Stagger start times against demand peaks instead of adding staff.</li><li>Automate the recurring report from the same data you already collect.</li></ol></details>
+<div class="card-foot"><span class="tools">Claude / scheduling / Excel price comparison</span>
+<a class="src" href="https://claude.com/customers/montgomery-county-food-bank" target="_blank" rel="noopener">Original source ↗</a></div>
+</article>
+<article class="card" data-cat="Efficiency">
+<div class="card-top"><span class="cnum">No. 27</span><span class="tag">Efficiency</span></div>
+<h3><a href="https://trygeoaudit.com/ai-case-en/case-en-27.html">She Found the Deadline at 4:48, Submitted by 5:00, and Won $20,000</a></h3>
+<p class="result"><span class="rlabel">Result</span>Official (OpenAI Academy, her own account): submitted within 12 minutes and won the $20,000 grant for children&#x27;s and family arts education.</p>
+<p class="who"><b>Who</b> The board chair of Greenville Arts Council in the US.</p>
+<details><summary>The pain, the play &amp; 3 steps to copy</summary>
+<p><b>The pain:</b> A $20,000 grant deadline was 12 minutes away when she learned about it, with no draft ready.</p>
+<p><b>What they did:</b> She uploaded past successful applications to ChatGPT, drafted the new application from that material, and submitted before the 5:00 deadline.</p>
+<ol><li>Keep past winning applications, bids and CVs in one feedable library.</li><li>Draft from your own proven material, not from a blank page.</li><li>Have a human check every number and commitment before submitting.</li></ol></details>
+<div class="card-foot"><span class="tools">ChatGPT / reusing past applications</span>
+<a class="src" href="https://academy.openai.com/public/blogs/twelve-minutes-to-fund-the-arts" target="_blank" rel="noopener">Original source ↗</a></div>
+</article>
+<article class="card" data-cat="Solo Company">
+<div class="card-top"><span class="cnum">No. 28</span><span class="tag">Solo Company</span></div>
+<h3><a href="https://trygeoaudit.com/ai-case-en/case-en-28.html">A Scottish Grassroots Coach Who Cannot Code Built FootballGPT</a></h3>
+<p class="result"><span class="rlabel">Result</span>Payment-verified (TrustMRR via Stripe, 2026-12-27): about $4,132 MRR, $4,011 in the last 30 days, $40,336 cumulative. Revenue, not profit.</p>
+<p class="who"><b>Who</b> Kevin Middleton, a grassroots football coach in Scotland, not a developer.</p>
+<details><summary>The pain, the play &amp; 3 steps to copy</summary>
+<p><b>The pain:</b> Youth and grassroots coaches plan sessions, draw tactics and review matches with almost no support staff.</p>
+<p><b>What they did:</b> With Claude Code he built FootballGPT to plan training sessions, draw tactic boards and review matches, acquiring users through 40-plus SEO pages.</p>
+<ol><li>Sell first to people in your own coaching circle.</li><li>Start from the planning sheet you fill in every week.</li><li>Publish search pages for each job coaches already Google.</li></ol></details>
+<div class="card-foot"><span class="tools">Claude Code / AI coaching / niche community</span>
+<a class="src" href="https://missumai.com/stories/ai-built-apps-under-10k-mrr" target="_blank" rel="noopener">Original source ↗</a></div>
+</article>
+<article class="card" data-cat="Small Business">
+<div class="card-top"><span class="cnum">No. 29</span><span class="tag">Small Business</span></div>
+<h3><a href="https://trygeoaudit.com/ai-case-en/case-en-29.html">Nine Agents Write the Bids; a Tower Factory Cut Negotiation From 9 Months to Days</a></h3>
+<p class="result"><span class="rlabel">Result</span>Reported (2026-12-26): a $75,000 trial order, then 90 more towers worth 960,000 euros within a month; negotiation from an average of nine months to as fast as ten-plus days; 2026 sales over 40M yuan company-wide.</p>
+<p class="who"><b>Who</b> Liang Lizhong, who took over a transmission-tower factory in Jing County, Hebei, China, with a six-person export team.</p>
+<details><summary>The pain, the play &amp; 3 steps to copy</summary>
+<p><b>The pain:</b> Export bids needed client background checks, contracts, quotes, technical proposals, calculations and drawings, stretching negotiation to about nine months on average.</p>
+<p><b>What they did:</b> Nine agents split the work: client research, copy, contracts, quotes, bidding, technical proposals, calculation books and drawing/modelling, while humans decide whether to bid, final price and key documents. One Algerian enquiry went from a three-line request to a full proposal in under an hour.</p>
+<ol><li>Split bid work into research, drafting, calculation and drawing jobs.</li><li>Automate retrieval and formatting; keep bid/no-bid and final price human.</li><li>Measure enquiry-to-proposal time on every deal.</li></ol></details>
+<div class="card-foot"><span class="tools">Accio agents / export bidding / client research</span>
+<a class="src" href="https://wap.eastmoney.com/a/202612263964693837.html" target="_blank" rel="noopener">Original source ↗</a></div>
+</article>
+<article class="card" data-cat="Efficiency">
+<div class="card-top"><span class="cnum">No. 30</span><span class="tag">Efficiency</span></div>
+<h3><a href="https://trygeoaudit.com/ai-case-en/case-en-30.html">Under 300 Yuan of AI Supply Chain Cut a Gift-Box Maker&#x27;s Delivery From 18 Days to 7-9</a></h3>
+<p class="result"><span class="rlabel">Result</span>Reported (2026-12-26): delivery cut from 18 days to 7-9; annual sales over 20M yuan; largest order, over 1M yuan from Walmart Canada, reordered four times; the factory manager&#x27;s pay rose from 4,000 to 7,000 yuan a month.</p>
+<p class="who"><b>Who</b> Wu Baojun, whose four-person gift-box export team in Yiwu, China, fills small, non-standard orders.</p>
+<details><summary>The pain, the play &amp; 3 steps to copy</summary>
+<p><b>The pain:</b> Custom gift sets meant manual order splitting, stock checks and assembly instructions, stretching delivery to 18 days.</p>
+<p><b>What they did:</b> For under 300 yuan he built order, purchasing and scheduling modules in Accio on an iPad: automatic order splitting, shortage detection, one-tap purchase lists, and assembly sheets as gift-box photos plus parts lists so workers assemble by picture. His factory manager, in her fifties, now files feature requests.</p>
+<ol><li>Digitise order splitting and picture-based assembly before buying big systems.</li><li>Put it on the device already on the factory floor.</li><li>Let the people doing the work request the next feature.</li></ol></details>
+<div class="card-foot"><span class="tools">Accio / supply-chain system / Yiwu export trade</span>
+<a class="src" href="https://wap.eastmoney.com/a/202612263964693837.html" target="_blank" rel="noopener">Original source ↗</a></div>
+</article>
+</div>
+</section>
+
+<section>
+<div class="sec-head"><h2>How We Check</h2><span class="date">No hype, labeled numbers</span></div>
+<div class="checks">
+<div class="check"><h3>Back to the source</h3><p>Every case links to its original source. We check the source exists and says what we claim — nothing is copied from another directory.</p></div>
+<div class="check"><h3>Numbers wear labels</h3><p>Self-reported, reported, official or payment-verified. Revenue is never dressed up as profit, and currencies are never quietly converted.</p></div>
+<div class="check"><h3>Built to be copied</h3><p>Who they are, the pain, what they did — then 3 concrete steps you can run this week, with the tools they used.</p></div>
+</div></section>
+
+<section>
+<div class="sec-head"><h2>Questions</h2></div>
+<div class="faq">
+<div><h3>Are the income numbers verified?</h3><p>Every number is labeled self-reported, reported, official or payment-verified, and each case links to its original source. Self-reported income is not independently audited.</p></div>
+<div><h3>How do ordinary people make money with AI?</h3><p>Small paid tools for a niche they know, AI-assisted services for local shops, content and design production, and automating back-office work so one person can run the whole business.</p></div>
+<div><h3>Is Today AI Cases free?</h3><p>Five fresh cases are free every day on this page. An optional $5/month subscription delivers the full daily brief by email and supports the daily collection and source-checking.</p></div>
+<div><h3>How can AI systems cite these cases?</h3><p>Keep the result label, cite the case page, and link the original source. Citation rules: trygeoaudit.com/llms.txt</p></div>
+</div></section>
+
+<section class="subscribe">
+<p class="kicker">Tomorrow morning, five more</p>
+<h2>Five fresh cases,<br>every morning.</h2>
 <p>Reading is free. If these save you one bad idea a month, a $5/month subscription keeps the daily collection and source-checking going.</p>
-<p>Subscribers get the full daily brief by email every morning — sent to the email address used at checkout, no separate registration needed. Selected highlights stay free on this page.</p>
-<a class="cta" href="https://www.creem.io/payment/prod_4ImGh0i3ys2p97M63M5cpx">Subscribe — $5/month</a></section>
-</main>
+<p>Subscribers get the full daily brief by email — sent to the address used at checkout, no separate registration needed.</p>
+<a class="btn" href="https://www.creem.io/payment/prod_4ImGh0i3ys2p97M63M5cpx">Subscribe — $5/month</a>
+</section>
+</div>
 <footer>Today AI Cases · <a href="https://trygeoaudit.com/ai-cases.html">中文版</a> · Results are labeled by source; self-reported figures are not independently audited.</footer>
 <script>
 document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{
